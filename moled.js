@@ -13,7 +13,7 @@ function nums(v,c){const o=[v];for(const x of mix(c))if(o.length<4&&x>0&&Number.
 
 /* ───── رسم ───── */
 const svg=(w,h,b,c='')=>`<svg class="fig ${c}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${b}</svg>`;
-const INK='#2b2218',BLUE='#1f6fb3',PALE='#dcebf7',GOLD='#e9a23b';
+const INK='#14284b',BLUE='#1f6fb3',PALE='#dcebf7',GOLD='#e9a23b';
 const norm=c=>{const x=Math.min(...c.map(p=>p[0])),y=Math.min(...c.map(p=>p[1]));return c.map(p=>[p[0]-x,p[1]-y]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])};
 const rot=c=>norm(c.map(([x,y])=>[-y,x])), mir=c=>norm(c.map(([x,y])=>[-x,y])), rotn=(c,n)=>{c=norm(c);while(n--)c=rot(c);return c}, key=c=>JSON.stringify(norm(c));
 const poly=c=>{c=norm(c);const s=22,w=Math.max(...c.map(p=>p[0]))+1,h=Math.max(...c.map(p=>p[1]))+1,ox=(100-w*s)/2,oy=(100-h*s)/2;return svg(100,100,c.map(([x,y])=>`<rect x="${ox+x*s}" y="${oy+y*s}" width="${s}" height="${s}" fill="${BLUE}" stroke="#fff" stroke-width="1.6"/>`).join(''))};
@@ -51,13 +51,13 @@ function masfufa(n){return()=>{const s=n===2?90:76,sh=mix(SHP).slice(0,n),fl=n==
   why=n===2?(rule?'في كلِّ صفٍّ يبقى الشكلُ ويزيد عددُه من واحدٍ إلى اثنين.':'في كلِّ صفٍّ يبقى الشكلُ وعددُه، ويصير الفارغُ ملوَّنًا.')
    :rule===0?'في كلِّ صفٍّ شكلٌ واحد، ويزيد العددُ: واحد، ثم اثنان، ثم ثلاثة.':rule===1?'في كلِّ صفٍّ شكلٌ واحد، ويشتدُّ اللون: فارغ، ثم فاتح، ثم غامق.':'في كلِّ صفٍّ الأشكالُ الثلاثةُ كلُّها بلونٍ واحد، ويزيد العددُ من عمودٍ إلى عمود.';
   // الصفُّ يُقرأ من اليمين، فالعمود الأوَّل في الذهن هو الأيمن في الرسم
-  const L=n*s,body=g.map((c,i)=>{const r=Math.floor(i/n),x=(n-1-i%n)*s,y=r*s;return`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#fff" stroke="#cdbf9d" stroke-width="1.5"/>`+(i===n*n-1?`<text x="${x+s/2}" y="${y+s*.68}" font-size="${s*.5}" text-anchor="middle" fill="#b3621f" font-weight="700">؟</text>`:cellG(c,x,y,s))}).join('');
+  const L=n*s,body=g.map((c,i)=>{const r=Math.floor(i/n),x=(n-1-i%n)*s,y=r*s;return`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#fff" stroke="#b9c4d6" stroke-width="1.5"/>`+(i===n*n-1?`<text x="${x+s/2}" y="${y+s*.68}" font-size="${s*.5}" text-anchor="middle" fill="#b3621f" font-weight="700">؟</text>`:cellG(c,x,y,s))}).join('');
   const a=g[n*n-1],o=[a],seen=new Set([ck(a)]),cand=mix([...sh.filter(x=>x!==a.sh).map(x=>({...a,sh:x})),...[0,2].filter(x=>x!==a.fl).map(x=>({...a,fl:x})),...[1,2,3].filter(x=>x!==a.ct).map(x=>({...a,ct:x}))]);
   for(const c of cand)if(o.length<4&&!seen.has(ck(c))){o.push(c);seen.add(ck(c))}
   return{طلب:'اقرئي كلَّ صفٍّ من اليمين. ما الذي يحلُّ محلَّ علامة الاستفهام؟',رسمة:svg(L,L,body,'wide'),خيارات:o.map(cellSvg),شرح:why+` فالناقص: الشكلُ ${NM[a.sh]}، والعددُ ${a.ct}، واللونُ ${['فارغ','فاتح','غامق'][a.fl]}.`,برهان:{n:'mat',g,size:n,o}}}}
 
 // طيُّ الورق: شبكة ٤×٤، الثقوب [صفّ،عمود]
-const sheet=(h,o={})=>{const s=22,x0=6,y0=6,c0=o.c0||0,c1=o.c1||4,r0=o.r0||0,r1=o.r1||4;let b='';if(c0||c1<4||r0||r1<4)b+=`<rect x="${x0}" y="${y0}" width="88" height="88" fill="none" stroke="#cdbf9d" stroke-dasharray="4 4"/>`;
+const sheet=(h,o={})=>{const s=22,x0=6,y0=6,c0=o.c0||0,c1=o.c1||4,r0=o.r0||0,r1=o.r1||4;let b='';if(c0||c1<4||r0||r1<4)b+=`<rect x="${x0}" y="${y0}" width="88" height="88" fill="none" stroke="#b9c4d6" stroke-dasharray="4 4"/>`;
   b+=`<rect x="${x0+c0*s}" y="${y0+r0*s}" width="${(c1-c0)*s}" height="${(r1-r0)*s}" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
   if(o.v)b+=`<line x1="50" x2="50" y1="6" y2="94" stroke="#b3621f" stroke-width="2" stroke-dasharray="5 4"/><path d="M74 44Q50 22 28 42M28 42l2-10M28 42l10-2" fill="none" stroke="#b3621f" stroke-width="2.5"/>`;
   if(o.h)b+=`<line y1="50" y2="50" x1="${x0+c0*s}" x2="${x0+c1*s}" stroke="#b3621f" stroke-width="2" stroke-dasharray="5 4"/><path d="M${o.hx||50} 76Q${(o.hx||50)+22} 50 ${(o.hx||50)+2} 28M${(o.hx||50)+2} 28l10 2M${(o.hx||50)+2} 28l-1 10" fill="none" stroke="#b3621f" stroke-width="2.5"/>`;
@@ -100,7 +100,7 @@ function mizan(two){return()=>{if(!two){const k=R(2,4),n=R(2,5);return{طلب:`�
   const k=R(2,4),m=R(2,3);return{طلب:'الميزانان متعادلان. كم كرةً تعادل المربَّعَ الواحد؟',رسمة:svg(240,172,scale(['tri',1],['circle',k])+scale(['square',1],['tri',m],88),'wide'),خيارات:nums(m*k,[m+k,m*k+m,m*k+1,m*k-1,k]),شرح:`المربَّعُ يعادل ${m===2?'مثلَّثين':m+' مثلَّثات'}، وكلُّ مثلَّثٍ يعادل ${ad(k,'kura')}. إذن ${m} × ${k} = ${m*k}.`,برهان:{n:'num',e:`${m}*${k}`}}}}
 function atala(){let w,a,b;do{w=R(2,12);a=R(1,4);b=R(1,4)}while(a===b||w*a%b);const v=w*a/b,X=d=>130+d*27;
   const bx=(x,t,f)=>`<rect x="${x-15}" y="22" width="30" height="30" rx="4" fill="${f}" stroke="${INK}" stroke-width="2"/><text x="${x}" y="43" font-size="17" text-anchor="middle" font-weight="700" fill="${INK}">${t}</text>`;
-  return{طلب:'على الأرجوحة ثقلان، وهي متوازنة. ما الثقلُ المجهول؟ الأرقامُ التي تحت اللوح تبيِّن البعدَ عن الوسط.',رسمة:svg(260,100,`<line x1="12" x2="248" y1="54" y2="54" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M130 56l-13 26h26Z" fill="${GOLD}" stroke="${INK}" stroke-width="1.5"/>`+[1,2,3,4].flatMap(d=>[d,-d]).map(d=>`<line x1="${X(d)}" x2="${X(d)}" y1="52" y2="60" stroke="${INK}" stroke-width="2"/><text x="${X(d)}" y="76" font-size="13" text-anchor="middle" fill="#5d503d">${Math.abs(d)}</text>`).join('')+bx(X(a),w,PALE)+bx(X(-b),'؟','#ffe3a3'),'wide'),خيارات:nums(v,[w,w+a-b,w*a,w+b-a,v+1,v+2]),شرح:`تتوازن الأرجوحةُ إذا تساوى في الجانبين: الثقلُ × بعدُه عن الوسط. ${w} × ${a} = ${w*a}، و${v} × ${b} = ${w*a}. فالأبعدُ عن الوسط يكفيه ثقلٌ أقلّ.`,برهان:{n:'num',e:`${w}*${a}/${b}`}}}
+  return{طلب:'على الأرجوحة ثقلان، وهي متوازنة. ما الثقلُ المجهول؟ الأرقامُ التي تحت اللوح تبيِّن البعدَ عن الوسط.',رسمة:svg(260,100,`<line x1="12" x2="248" y1="54" y2="54" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M130 56l-13 26h26Z" fill="${GOLD}" stroke="${INK}" stroke-width="1.5"/>`+[1,2,3,4].flatMap(d=>[d,-d]).map(d=>`<line x1="${X(d)}" x2="${X(d)}" y1="52" y2="60" stroke="${INK}" stroke-width="2"/><text x="${X(d)}" y="76" font-size="13" text-anchor="middle" fill="#5b6884">${Math.abs(d)}</text>`).join('')+bx(X(a),w,PALE)+bx(X(-b),'؟','#ffe3a3'),'wide'),خيارات:nums(v,[w,w+a-b,w*a,w+b-a,v+1,v+2]),شرح:`تتوازن الأرجوحةُ إذا تساوى في الجانبين: الثقلُ × بعدُه عن الوسط. ${w} × ${a} = ${w*a}، و${v} × ${b} = ${w*a}. فالأبعدُ عن الوسط يكفيه ثقلٌ أقلّ.`,برهان:{n:'num',e:`${w}*${a}/${b}`}}}
 
 /* ───── أعداد ───── */
 const seq=a=>a.join(' ، ')+' ، ؟', T='ما العددُ الذي يأتي مكان علامة الاستفهام؟';
@@ -159,7 +159,7 @@ function warda(){const d=pick([1,2,3,-1,-2,-3]),s=R(0,7),m=x=>((x%8)+8)%8,a=[0,1
 const hexS=(S,cx=50)=>S.map(i=>{const a=PT(6,i,cx),b=PT(6,(i+1)%6,cx);return`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${BLUE}" stroke-width="5" stroke-linecap="round"/>`}).join('');
 function saqit(){const s=R(0,5),d=pick([1,-1]),m=x=>((x%6)+6)%6,fr=t=>[0,1,2,3,4,5].filter(i=>!Array.from({length:t},(_,j)=>m(s+j*d)).includes(i)),n=R(3,4),F=Array.from({length:n},(_,t)=>fr(t)),ok=fr(n),sh=k=>ok.map(i=>m(i+k)).sort((a,b)=>a-b);
   const o=[ok,sh(2),sh(-2),fr(n+1),sh(3)].filter((x,i,A)=>A.findIndex(y=>y.join()===x.join())===i).slice(0,4);
-  return{طلب:'في كلِّ خطوةٍ يسقط ضلع. ما الشكلُ التالي؟ (ابدئي من اليمين)',رسمة:svg(n*125,100,F.map((S,i)=>hexS(S,(n-1-i)*125+65)+(i<n-1?ARW((n-1-i)*125):'')).join(''),'wide'),خيارات:o.map(S=>svg(100,100,`<circle cx="50" cy="50" r="46" fill="none" stroke="#eadfc6"/>`+hexS(S))),
+  return{طلب:'في كلِّ خطوةٍ يسقط ضلع. ما الشكلُ التالي؟ (ابدئي من اليمين)',رسمة:svg(n*125,100,F.map((S,i)=>hexS(S,(n-1-i)*125+65)+(i<n-1?ARW((n-1-i)*125):'')).join(''),'wide'),خيارات:o.map(S=>svg(100,100,`<circle cx="50" cy="50" r="46" fill="none" stroke="#dfe5ef"/>`+hexS(S))),
    شرح:'تسقط الأضلاعُ بالترتيب، كلٌّ منها بجانب الذي سقط قبله. فاحذفي الضلعَ المجاورَ لآخر ضلعٍ سقط، ولا تغيِّري ما بقي.',برهان:{n:'drop',F,o}}}
 // فئات الأشكال: أين تقع النقاط؟
 const KND=['v','m','c','e'],KNM={v:'على كلِّ رأسٍ من رؤوسه نقطة',m:'في منتصف كلِّ ضلعٍ من أضلاعه نقطة',c:'في وسطه نقطةٌ واحدة',e:'على رأسٍ واحدٍ من رؤوسه نقطة'};
@@ -199,7 +199,7 @@ function tabur(){const o=mix(N),[a,b,c,d]=o,last=R(0,1),nt=x=>NT[x];return{نص:
 function mizan3(){const a=R(2,3),b=R(2,4),n=R(2,3);if(a===b)return mizan3();return{طلب:`الميزانان متعادلان. كم مربَّعًا تعادل ${n===2?'الكرتان':'الكراتُ الثلاث'}؟`,رسمة:svg(240,172,scale(['circle',1],['tri',a])+scale(['tri',a],['square',b],88),'wide'),خيارات:nums(n*b,[b,n*a,n+b,n*b+1,n*b-1,n*a*b]),شرح:`الكرةُ تعادل ${a===2?'مثلَّثين':a+' مثلَّثات'}، وهذه نفسُها تعادل ${ad(b,'murab')}. فالكرةُ تعادل ${ad(b,'murab')}، و${n} × ${b} = ${n*b}.`,برهان:{n:'num',e:`${n}*${b}`}}}
 // عجلاتٌ بسيور: المستقيمُ يحفظ الاتِّجاه، والمتقاطعُ والتماسُّ يعكسانه
 function suyur(){const n=R(3,4),L=Array.from({length:n-1},()=>R(0,2));if(!L.some(x=>x<2))return suyur();const cw=!!R(0,1),r=24;let x=0;const X=[0];L.forEach(t=>{x+=t===2?r*2:r*3.5;X.push(x)});const W=x+2*r+12,px=i=>W-r-6-X[i],y=r+8;let b='',f=0;
-  L.forEach((t,i)=>{const p=px(i),q=px(i+1);if(t===0)b+=`<path d="M${p} ${y-r}H${q}M${p} ${y+r}H${q}" stroke="#6b5a3d" stroke-width="3.4"/>`;if(t===1)b+=`<path d="M${p-8} ${y-r+2}L${q+8} ${y+r-2}M${p-8} ${y+r-2}L${q+8} ${y-r+2}" stroke="#6b5a3d" stroke-width="3.4"/>`;if(t)f++});
+  L.forEach((t,i)=>{const p=px(i),q=px(i+1);if(t===0)b+=`<path d="M${p} ${y-r}H${q}M${p} ${y+r}H${q}" stroke="#44526f" stroke-width="3.4"/>`;if(t===1)b+=`<path d="M${p-8} ${y-r+2}L${q+8} ${y+r-2}M${p-8} ${y+r-2}L${q+8} ${y-r+2}" stroke="#44526f" stroke-width="3.4"/>`;if(t)f++});
   for(let i=0;i<n;i++)b+=`<circle cx="${px(i)}" cy="${y}" r="${r-1.5}" fill="${i===0?'#ffe3a3':i===n-1?'#cfe8d4':PALE}" stroke="${INK}" stroke-width="2.2"/><circle cx="${px(i)}" cy="${y}" r="3" fill="${INK}"/>`+(i===0?arrow(px(0),y,14,cw):i===n-1?`<text x="${px(i)}" y="${y-5}" font-size="15" text-anchor="middle" font-weight="700" fill="${INK}">؟</text>`:'');
   const res=(f%2===0)===cw?CW:CC;return{طلب:'بعضُ العجلات بينها سَير، وبعضُها متلامس. تدور الصفراءُ كما يدلُّ السهم. فكيف تدور الخضراء؟',رسمة:svg(Math.round(W),2*y,b,'wide'),خيارات:[res,res===CW?CC:CW,ST,AL],شرح:`السَّيرُ المستقيمُ يحفظ الاتِّجاه، والسَّيرُ المتقاطعُ يعكسه، والتلامسُ يعكسه. وهنا ${f===0?'لا شيءَ يعكسه':f===1?'انعكاسٌ واحد':f===2?'انعكاسان':'3 انعكاسات'}، فالخضراء ${f%2?'تعاكس':'توافق'} الصفراء.`,برهان:{n:'belt',L,cw,res}}}
 // جدارٌ من مكعَّبات: ما صُبغ منه 3 أوجه

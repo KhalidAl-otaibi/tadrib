@@ -4,107 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#fbf4e4">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="تدريب موهبة">
 <title>تدريب مقياس موهبة</title>
-<style>
-:root{--bg:#fbf4e4;--card:#fffdf7;--ink:#2b2218;--soft:#7a6a55;--line:#e6d9bd;--acc:#1f7a6b;--acc2:#e9a23b;--ok:#1f8a4c;--okbg:#e2f4e6;--no:#b93a32;--nobg:#fbe5e2;--lafzi:#7b4bb3;--kammi:#1f6fb3;--ist:#b3621f}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;font-size:20px;line-height:1.8}
-body{min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:720px;margin:0 auto;padding:18px 16px 40px}
-h1{font-size:1.6rem;margin:.2em 0 .1em;text-align:center}
-h2{font-size:1.2rem;margin:1.2em 0 .4em}
-.sub{color:var(--soft);text-align:center;margin:0 0 1em;font-size:.95rem}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 2px 0 rgba(120,90,40,.08)}
-button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
-.big{display:block;width:100%;padding:16px 18px;border-radius:18px;background:var(--acc);color:#fff;font-size:1.2rem;font-weight:700;box-shadow:0 4px 0 #14574c}
-.big:active{transform:translateY(3px);box-shadow:0 1px 0 #14574c}
-.big.alt{background:#fff;color:var(--acc);border:2px solid var(--acc);box-shadow:none;font-weight:600}
-.row{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}.row.r3{grid-template-columns:repeat(3,1fr)}
-.chip{padding:12px 6px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:1rem;text-align:center}
-.chip[aria-pressed=true]{border-color:var(--acc);background:#e3f3ef;font-weight:700}
-.stats{display:flex;gap:10px;text-align:center}
-.stat{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 4px}
-.stat b{display:block;font-size:1.6rem;line-height:1.3;color:var(--acc)}
-.stat span{font-size:.8rem;color:var(--soft)}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.bar{flex:1;height:14px;border-radius:9px;background:#eadfc6;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--acc2);border-radius:9px;transition:width .3s}
-.x{font-size:1.1rem;color:var(--soft);padding:8px 10px;border-radius:12px}
-.tag{display:inline-block;padding:2px 14px;border-radius:99px;color:#fff;font-size:.85rem}
-.tag.مكاني{background:#a33d6f}.tag.علمي{background:#2f7d46}.tag.لفظي{background:var(--lafzi)}.tag.كمي{background:var(--kammi)}.tag.مرونة{background:var(--ist)}
-.again{font-size:.85rem;color:var(--ist);margin-inline-start:8px}
-.ask{color:var(--soft);font-size:1rem;margin:.6em 0 .2em}
-.stem{white-space:pre-line;font-size:1.45rem;font-weight:700;line-height:1.9;margin:.2em 0 .6em}
-.stem.pair,.stem.seq{text-align:center;font-size:1.7rem;background:#fff6dc;border-radius:16px;padding:10px}
-.passage{background:#fff6dc;border-radius:16px;padding:14px 16px;font-size:1.15rem;line-height:2.1;margin-bottom:10px}
-.passage b{display:block;text-align:center;margin-bottom:4px}
-.opts{display:grid;gap:12px}
-.opt{display:block;width:100%;text-align:start;padding:15px 18px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:1.25rem;min-height:60px}
-.opt:active{background:#f3ead4}
-.opt.ok{border-color:var(--ok);background:var(--okbg);font-weight:700}
-.opt.no{border-color:var(--no);background:var(--nobg)}
-.opt[disabled]{cursor:default;color:var(--ink)}
-.fb{border-radius:16px;padding:14px 16px;margin-top:14px;font-size:1.1rem}
-.fb.ok{background:var(--okbg);border:1.5px solid var(--ok)}
-.fb.no{background:var(--nobg);border:1.5px solid var(--no)}
-.fb b{display:block;font-size:1.2rem;margin-bottom:2px}
-.next{margin-top:14px}
-.skill{margin:12px 0}
-.skill .nm{display:flex;justify-content:space-between;font-size:1rem}
-.skill .nm>span{color:var(--soft);font-size:.85rem}.skill .nm .tag{color:#fff}
-.miss{border-top:1px dashed var(--line);padding:10px 0;font-size:1rem}
-.miss:first-child{border-top:none}
-.miss .r{color:var(--ok);font-weight:700}
-.note{color:var(--soft);font-size:.85rem;text-align:center;margin-top:18px}
-.star{font-size:3rem;text-align:center;line-height:1.2}
-mark{background:#ffe3a3;color:inherit;border-radius:8px;padding:0 5px}
-.passage p{margin:.3em 0}.passage .n{color:var(--ist);font-weight:700}
-.cmp,.tbl{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:center;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;margin-bottom:14px}
-.cmp th,.tbl th{background:#f3e8cd;font-size:.95rem;padding:6px}.cmp td{font-size:1.25rem;font-weight:700;padding:12px 8px;vertical-align:middle}
-.cmp td+td,.cmp th+th{border-inline-start:1.5px solid var(--line)}
-.tbl td,.tbl tbody th{border-top:1px solid var(--line);padding:7px 4px}
-.cap{font-weight:700;text-align:center;margin:.3em 0}
-svg.ch{display:block;width:100%;height:auto;background:#fff;border:1.5px solid var(--line);border-radius:14px;margin-bottom:12px}
-a.link{color:var(--acc);font-size:.95rem}
-.fig{display:block;margin:0 auto;max-width:100%;height:auto}
-.figbox{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:.4em 0 1em;direction:ltr}.figbox .fig{width:auto;height:150px}.figbox .fig.wide{height:auto;max-height:270px;width:min(100%,420px)}
-.opts.g{grid-template-columns:repeat(2,1fr)}.opts.g .opt{padding:10px}.opts.g .fig{height:104px;width:auto}
-.opt.sel{border-color:var(--acc);background:#e3f3ef}
-.kayf{background:#eef6f3;border:1.5px solid var(--acc);border-radius:16px;padding:12px 18px;margin:10px 0}.kayf ol{list-style:arabic-indic;margin:.2em 0;padding-inline-start:1.2em}.kayf p{margin:.5em 0 0;padding-top:.5em;border-top:1px dashed var(--acc)}
-.kb{color:var(--acc);font-size:.95rem;text-decoration:underline;text-underline-offset:5px;padding:8px 4px}
-.ansfig{display:inline-block;background:#fff;border-radius:10px;padding:6px;margin:4px 0}.ansfig .fig{height:74px;width:auto}
-details.card summary{cursor:pointer;font-weight:700}
-.dlg{position:fixed;inset:0;background:rgba(40,30,15,.45);display:grid;place-items:center;padding:20px;z-index:9}.dlg>div{background:var(--card);border-radius:20px;padding:22px;max-width:420px;width:100%}
-.zad{font-size:1.5rem;font-weight:700;text-align:center;background:#fff6dc;border-radius:16px;padding:16px 10px;margin:.4em 0 .8em}
-.learn{width:100%;border-collapse:collapse}.learn td{padding:10px 6px;border-top:1px dashed var(--line);font-size:1.15rem}.learn tr:first-child td{border-top:none}.learn td+td{color:var(--ok);font-weight:700}
-.step{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--acc2);color:#fff;font-size:1rem;margin-inline-end:8px}.step.ok{background:var(--ok)}
-@media (min-width:700px){html,body{font-size:22px}}
-.dots{display:inline-flex;gap:6px;margin-inline-start:10px;vertical-align:middle}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--acc);background:#fff}.dots i.on{background:var(--acc)}
-.lbl{font-size:.85rem;color:var(--acc);font-weight:700;margin-inline-start:8px}
-.goal{display:flex;align-items:center;gap:12px;margin:12px 0}.goal .bar{height:20px;border-radius:12px}.goal .bar i{background:var(--ok);border-radius:12px}.goal b{color:var(--ok);white-space:nowrap}
-.won{background:#fff3d1;border:1.5px solid var(--acc2);border-radius:16px;padding:10px 16px;margin-top:12px;font-weight:700}
-.tm{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acc);white-space:nowrap}
-.big[disabled]{opacity:.45;box-shadow:none;cursor:default}
-.kh{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 18px}
-.kn{position:relative;padding:12px 8px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:.95rem;line-height:1.5;min-height:62px;text-align:center}
-.kn.s1{background:#fff3d1;border-color:var(--acc2)}.kn.s2{background:#e3f3ef;border-color:var(--acc)}.kn.s3{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
-.kn.sel{outline:4px solid var(--kammi);outline-offset:2px}.kn.up{outline:3px dashed var(--kammi);outline-offset:2px}
-.key{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.85rem;color:var(--soft)}.key i{display:inline-block;width:16px;height:16px;border-radius:5px;border:2px solid var(--line);vertical-align:-3px;margin-inline-end:5px;background:#fff}
-.key i.s1{background:#fff3d1;border-color:var(--acc2)}.key i.s2{background:#e3f3ef;border-color:var(--acc)}.key i.s3{background:var(--ok);border-color:var(--ok)}
-</style>
+<link rel="stylesheet" href="shakl.css?v=8">
 </head>
 <body>
-<main id="app"></main>
-<script src="questions.js"></script>
-<script src="moled.js"></script>
-<script src="kayf.js"></script>
-<script src="kharita.js"></script>
-<script src="masar.js"></script>
+<div id="app"></div>
+<script src="questions.js?v=8"></script>
+<script src="moled.js?v=8"></script>
+<script src="kayf.js?v=8"></script>
+<script src="kharita.js?v=8"></script>
+<script src="masar.js?v=8"></script>
 <script>
 "use strict";
 const KEY='tadrib_mawhiba_v1', DAY=86400000, IVL=[0,1,2,4,7,14], LEN=15, NTEST=28, NZAD=7, GOAL=30, NQ=10, QSEC=90;
@@ -118,7 +33,7 @@ const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth()
 const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S=load(), ses=null;
-function load(){const base={cards:{},days:{},tests:[],jalsa:{},kayf:{},zad:{},zday:{},pts:{},quiz:[],zneed:[],qism:'الكل',mustawa:0};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cards)return Object.assign(base,s)}catch(e){}return base}
+function load(){const base={cards:{},days:{},tests:[],jalsa:{},kayf:{},zad:{},zday:{},pts:{},quiz:[],zneed:[],sabr:{},qism:'الكل',mustawa:0};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cards)return Object.assign(base,s)}catch(e){}return base}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function pool(){return Q.filter(q=>(S.qism==='الكل'?!EXTRA.includes(q.مهارة):S.qism==='زيادة'?EXTRA.includes(q.مهارة):q.قسم===S.qism&&!EXTRA.includes(q.مهارة))&&(!S.mustawa||q.مستوى===S.mustawa))}
 const ZAD=window.ZAD, ZF=ZAD.flatMap((g,i)=>g.بنود.map(b=>({id:g.اسم+'/'+b[0],n:g.اسم,g:i,q:g.سؤال.replace('{}',b[0]),a:b[1],w:b[2]})));
@@ -133,35 +48,60 @@ const spq=s=>s<50?'أقلَّ من دقيقة':s<75?'دقيقة':s<105?'دقيق
 const real=q=>q.gen?Object.assign({},q,q.gen()):q;   // السؤال المولَّد صيغةٌ جديدة في كلِّ مرَّة
 const skillsOf=p=>[...new Set(p.map(q=>q.مهارة))];
 function tally(s){let r=0,w=0;for(const q of Q)if(q.مهارة===s&&S.cards[q.id]){r+=S.cards[q.id].right;w+=S.cards[q.id].wrong}return{r,w,weak:(w+1)/(r+w+2)}}
-function dialog(msg,yes,fn){const d=document.createElement('div');d.className='dlg';d.innerHTML=`<div role="dialog" aria-modal="true"><p style="margin-top:0">${msg}</p><button class="big" data-y>${yes}</button><div style="height:10px"></div><button class="big alt">رجوع</button></div>`;d.onclick=e=>{if(e.target.closest('[data-y]')){d.remove();fn()}else if(e.target===d||e.target.closest('button'))d.remove()};document.body.append(d)}
+function dialog(msg,yes,fn){const d=document.createElement('div');d.className='dlg';d.innerHTML=`<div role="dialog" aria-modal="true"><p>${msg}</p><div class="btns"><button class="btn" data-y>${yes}</button><button class="btn alt">رجوع</button></div></div>`;d.onclick=e=>{if(e.target.closest('[data-y]')){d.remove();fn()}else if(e.target===d||e.target.closest('button'))d.remove()};document.body.append(d)}
 
+const P={ring:'<circle cx="12" cy="12" r="5"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>',day:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',map:'<circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M15.7 11L8.3 7M15.7 13l-7.4 4"/>',chart:'<path d="M5 20V11M12 20V5M19 20v-7"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.500 9.700l5.900-.8z"/>'};
+Object.assign(P,{لفظي:'<path d="M12 6.500C10 4.800 7 4.500 3.500 5v13c3.500-.5 6.500-.2 8.500 1.500 2-1.700 5-2 8.500-1.500V5C17 4.500 14 4.800 12 6.500zM12 6.500v13"/>',كمي:'<path d="M7 4v7M3.500 7.500h7M14 7.500h6.500M4.500 14.500l5 5M9.500 14.500l-5 5M14 17h6.500"/><path d="M17.250 13.500v.01M17.250 20.500v.01" stroke-width="2.800"/>',مكاني:'<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>',علمي:'<path d="M9.500 3h5M10.500 3v6.500L5 18.500A1.700 1.700 0 006.500 21h11a1.700 1.700 0 001.500-2.500L13.500 9.500V3M7.500 15h9"/>',مرونة:'<path d="M4 8h10a5 5 0 010 10H8M4 8l3.500-3.500M4 8l3.500 3.500"/>',flag:'<path d="M6 21V4M6 4.500c4-2 7 2 12 0v9c-5 2-8-2-12 0"/>',bag:'<path d="M5 9h14l-1.200 10.500a1.500 1.500 0 01-1.500 1.500H7.700a1.500 1.500 0 01-1.500-1.500zM8.500 9V7a3.500 3.500 0 017 0v2M9.500 14.500l2 2 3.500-3.500"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 8.500V13l3 2M9.500 2.500h5"/>',go:'<path d="M17 17L7 7M7 15V7h8"/>'});
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const ti=k=>`<span class="ti ${k}">${ic(k)}</span>`;
+// نجمة: رفيقةُ الطالبة. hi ترحيب، yes فرح، think تفكير
+const SP=Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,d=i%2?21:39;return(50+d*Math.cos(a)).toFixed(1)+' '+(53+d*Math.sin(a)).toFixed(1)}).join('L');
+const najma=(m,w,c='')=>`<svg class="najma ${c}" width="${w}" height="${w}" viewBox="0 0 100 100" aria-hidden="true"><path d="M${SP}z" fill="#f5bd19" stroke="#f5bd19" stroke-width="13" stroke-linejoin="round"/>${m==='yes'?'<path d="M37 50q4-6 8 0M55 50q4-6 8 0" fill="none" stroke="#211964" stroke-width="3" stroke-linecap="round"/><path d="M42 57h16q-1 10-8 10t-8-10z" fill="#211964"/><path d="M46 64.500q4-3 8 0-1.500 2.500-4 2.500t-4-2.500z" fill="#e8705a"/>':`<circle cx="${m==='think'?42.500:41}" cy="${m==='think'?48:50}" r="3.600" fill="#211964"/><circle cx="${m==='think'?60.500:59}" cy="${m==='think'?48:50}" r="3.600" fill="#211964"/><path d="${m==='think'?'M45 58.500q6 5 12-1':'M43 58q7 7 14 0'}" fill="none" stroke="#211964" stroke-width="3" stroke-linecap="round"/>`}<circle cx="34.500" cy="57" r="3.500" fill="#ef8f5c" opacity=".75"/><circle cx="65.500" cy="57" r="3.500" fill="#ef8f5c" opacity=".75"/></svg>`;
+const $=i=>document.getElementById(i), QN={لفظي:'اللغويّ',كمي:'الرياضيّ',مكاني:'المكانيّ',علمي:'العلميّ',مرونة:'المرونة'}, QOF=s=>(Q.find(q=>q.مهارة===s)||{}).قسم||'';
+// ما يقوم عليه الشيء في الخريطة: تُتخطَّى عُقد الأفكار التي لا تمرين عليها
+const baseOf=n=>{const by=k=>E.NB[n.b+k],o=new Set();let c=n.p.map(by);while(c.length){const x=[];for(const m of c){if(m.zn.length||m.c.length)o.add(m);else x.push(...m.p.map(by))}c=x}return[...o]};
+const skNode=s=>E.NODES.filter(n=>E.nodeSkills(n).includes(s)).sort((a,b)=>b.c.length-a.c.length)[0];
+const TABS=[['day','اليوم',()=>home()],['map','خريطتي',()=>kharita()],['chart','تقدُّمي',()=>progress()],['eye','للمتابِع',()=>wali()]];
+function page(tab,html,hero=''){app.innerHTML=`<header class="nav"><div><span class="brand">${najma('hi',44)}<span>تدريب مقياس موهبة</span></span><nav class="tabs">${TABS.map(([i,n],k)=>`<button data-t="${k}" ${k===tab?'aria-current="page"':''}>${ic(i)}${n}</button>`).join('')}</nav><span class="pill" role="img" aria-label="نقاطُ اليوم: ${ar(S.pts[dkey(today())]||0)}">${ic('star')}${ar(S.pts[dkey(today())]||0)}</span></div></header>${hero}<main class="wrap">${html}</main>`;app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{TABS[b.dataset.t][2]();window.scrollTo(0,0)})}
+const act=(btn,o='')=>`<footer class="act" id="act"><div>${o}<span class="v" id="vd" role="status"></span>${btn}</div></footer>`;
+const top_=(n,tot,tm)=>`<header class="top"><div><button class="x" id="quit" aria-label="إنهاء">${ic('x')}</button><div class="seg" aria-hidden="true">${Array.from({length:tot},(_,i)=>`<i class="${i<n?'on':i===n?'cur':''}"></i>`).join('')}</div>${tm||''}<span class="cnt">${ar(Math.min(n+1,tot))} من ${ar(tot)}</span></div></header>`;
+const goal=(a,b)=>`<div><div class="kv"><span>نقاطُ اليوم</span><b>${ar(b)} من ${ar(GOAL)}</b></div><div class="bar"><i style="width:${Math.min(100,100*a/GOAL)}%" data-w="${Math.min(100,100*b/GOAL)}"></i></div></div>`;
+const grow=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>app.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%')));
+const KEYL='أبجد';
+const optBtns=(o,f)=>o.map((x,i)=>`<button class="opt" data-ok="${f(x).ok?1:0}" ${isFig(f(x).t)?`aria-label="الخيار ${KEYL[i]}"`:''}><span class="k" aria-hidden="true">${KEYL[i]}</span>${isFig(f(x).t)?f(x).t:`<span>${opt(f(x).t)}</span>`}</button>`).join('');
+
+let PL=null;
 function home(){
-  stopTm();ses=null;const t=today(),mast=E.SK.filter(x=>E.state(x)>1).length,P=S.pts[dkey(t)]||0,last=S.tests[S.tests.length-1],done=S.jalsa[dkey(t)]||0;
-  const tdue=!last||t-last.t>=4*DAY;
+  stopTm();ses=null;const t=today(),k=dkey(t),P0=S.pts[k]||0,last=S.tests[S.tests.length-1],done=S.jalsa[k]||0,zd=S.zday[k]||0,tdue=!last||t-last.t>=4*DAY;
+  const qs=E.quizSkills().length,lq=S.quiz[S.quiz.length-1],qday=lq&&lq.t===t,qok=qs>=4&&(!lq||t-lq.t>=2*DAY);
+  PL=E.plan(LEN);const les=[...new Set(PL.steps.filter(x=>x.k==='les').map(x=>x.s))],rev=PL.steps.filter(x=>x.k!=='les').length;
+  const lesson=les.length?`<div class="les">${les.map(s=>{const n=skNode(s),b=n?baseOf(n).slice(0,4):[];return`<div>${ti(QOF(s))}<div><b>${esc(s)}</b>${b.length?`<span class="pre">تقوم على: ${b.map(x=>{const y=nstate(x)>1;return`<span class="${y?'y':''}">${ic(y?'check':'ring')}${esc(x.n)}</span>`}).join('')}</span>`:''}</div></div>`}).join('')}</div>`:'';
+  const T=[];
+  if(tdue)T.push({id:'tst',ic:'flag',h:last?'اختبارٌ تجريبيّ':'اختبارُ البداية',m:[`${NTEST} سؤالًا`,'بلا شرحٍ حتى تنتهي',`${GOAL/2} نقطة`],b:'ابدئي الاختبار',d:`<p>${last?'من المهارات كلِّها، لنرى ما تحسَّن.':'به يعرف التطبيقُ من أين يبدأ معكِ. ولا بأس إن صعُب بعضُه.'}</p>`});
+  const sb=sabrG(),sn=Math.ceil(sb.length/NSB);
+  if(sn||S.sday===t)T.push({id:'sb',ic:'bulb',h:'جولةُ المعلومات',m:['نحو ٤ دقائق',sn>1?(sn===2?'بقيت جولتان':`بقيت ${sn} جولات`):'الجولةُ الأخيرة','٥ نقاطٍ لإتمامها'],b:'ابدئي الجولة',ok:S.sday===t,d:'<p>نسأل عن معلوماتٍ من كتب المدرسة وغيرها، لنعرف ما تحفظينه وما بقي. وإن لم تعرفي الجواب فاضغطي «لا أعرفها».</p>'});
+  T.push({id:'zd',ic:'bag',h:'زادُ اليوم',m:['نحو ٤ دقائق','٥ نقاط على الأكثر'],b:'ابدئي الزاد',ok:zd>0,d:'<p>معلوماتٌ قصيرةٌ تحفظينها ثم تستخرجينها بسرعة: معانٍ وأضدادٌ وضربٌ وعلوم.</p>'});
+  T.push({id:'go',ic:'day',h:'درسُ اليوم',m:['نحو ٢٠ دقيقة',!last?'':les.length===1?'درسٌ واحد':les.length===2?'درسان':les.length?`${les.length} دروس`:'',last&&rev?`${rev===1?'سؤالُ':rev===2?'سؤالا':rev<=10?rev+' أسئلةِ':rev+' سؤالَ'} مراجعة`:''],b:'ابدئي الدرس',ok:done>0,d:(tdue&&!last)?'<p>يختار التطبيقُ دروسكِ بعد اختبار البداية.</p>':lesson||'<p>لا درسَ جديدًا اليوم، بل مراجعةٌ لما أتقنتِه.</p>'});
+  T.push({id:'zd',ic:'bag',h:'الزادُ الثاني',m:['نحو ٤ دقائق','الأحسنُ بعد ساعات'],b:'ابدئي الزاد',ok:zd>1,lock:zd<1?'بعد الزاد الأوَّل':'',d:'<p>مراجعةٌ لما حفظتِه، ومعلوماتٌ جديدة.</p>'});
+  T.push({id:'qz',ic:'clock',h:'تحدِّي الوقت',m:[`${NQ} أسئلةٍ ممَّا أتقنتِه`,'ربعُ ساعة'],b:'ابدئي التحدِّي',ok:qday,lock:qok||qday?'':qs<4?`يُفتح إذا أتقنتِ أيسرَ أربعِ مهارات، ومعكِ ${qs}`:'يعود غدًا',d:'<p>وقتُ السؤال فيه كوقته في الاختبار.</p>'});
+  const now=T.findIndex(x=>!x.ok&&!x.lock),X=T[now];
+  const row=(x,i)=>{const c=x.ok?'done':x.lock?'lock':i===now?'now':'';return`<li class="task row ${c}"><span class="num">${ic(x.ok?'check':x.lock?'lock':x.ic)}</span><div><h3>${x.h}</h3><small>${x.ok?'تمَّ اليوم':x.lock?ar(x.lock):i===now?'الآن':ar(x.m[0])}</small></div>${c?'':`<button class="btn alt" id="${x.id}" aria-label="${x.b}">ابدئي</button>`}</li>`};
+  const w=[];for(let i=6;i>=0;i--){const d=t-i*DAY;w.push([S.pts[dkey(d)]||0,['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][new Date(d).getDay()]])}
+  const mx=Math.max(GOAL*1.2,...w.map(x=>x[0])),pc=Math.round(100*E.SK.reduce((a,s)=>a+E.peek(s).lvl,0)/(2*E.SK.length)),mast=E.SK.filter(s=>E.state(s)>1).length,sr=streak();
   const chip=(k,v,l)=>`<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="${String(S[k])===String(v)}">${l}</button>`;
-  const tests=`<h2 style="margin-top:0">${last?'اختبارٌ تجريبيّ':'ابدئي من هنا: اختبارُ البداية'}</h2><p class="ask">${NTEST} سؤالًا من المهارات كلِّها، بلا شرحٍ حتى تنتهي. ${last?'لنرى ما تحسَّن.':'به يعرف التطبيقُ ما تحتاجين إلى التدرُّب عليه أكثر. ولا بأس إن صعُب بعضُه.'}</p><button class="big" id="tst">ابدئي الاختبار</button>`;
-  const daily=`<h2 style="margin-top:0"><span class="step ${done?'ok':''}">${done?'✓':2}</span>درسُ اليوم</h2><p class="ask">${done?`أتممتِ اليوم ${done===1?'جلسةً واحدة':done===2?'جلستين':done+' جلسات'}. أحسنتِ! والزيادةُ لكِ إن شئتِ.`:'درسٌ جديدٌ أو درسان، ومراجعةٌ لما مضى. نحو عشرين دقيقة.'}</p><button class="big ${tdue?'alt':''}" id="go">${done?'جلسةٌ أخرى':'ابدئي الجلسة'}</button>`;
-  const zd=S.zday[dkey(t)]||0,zn=Object.values(S.zad).filter(c=>c.box>=3).length,zs=Object.keys(S.zad).length;
-  const zad=`<h2 style="margin-top:0"><span class="step ${zd>1?'ok':''}">${zd>1?'✓':1}</span>زادُ اليوم</h2><p class="ask">معلوماتٌ قصيرةٌ تحفظينها ثم تستخرجينها بسرعة: معانٍ وأضدادٌ وضربٌ وعلوم. مرَّتان في اليوم، كلُّ مرَّةٍ نحو أربع دقائق.${zs?` مرَّ بكِ ${zs} من ${ZF.length}، ورسخ ${zn}.`:''}</p><button class="big ${tdue||zd?'alt':''}" id="zd">${zd===1?'الزادُ الثاني':zd?'زادٌ آخر':'ابدئي الزاد'}</button>`;
-  const qs=E.quizSkills().length,lq=S.quiz[S.quiz.length-1],qok=qs>=4&&(!lq||t-lq.t>=2*DAY);
-  const quizc=qok?`<div class="card">${arH(`<h2 style="margin-top:0">تحدِّي الوقت</h2><p class="ask">${NQ} أسئلةٍ ممَّا أتقنتِه، في ربع ساعة: وقتُ السؤال فيه كوقته في الاختبار.</p>`)}<button class="big alt" id="qz">ابدئي التحدِّي</button></div>`:'';
-  app.innerHTML=arH(`<h1>تدريب مقياس موهبة</h1><p class="sub">نتعلَّم خطوةً خطوة، ولا ننتقل إلى الأصعب حتى نُتقن الأيسر</p>
-  <div class="goal"><div class="bar"><i style="width:${Math.min(100,Math.round(100*P/GOAL))}%"></i></div><b>${P>=GOAL?'🌟 ':''}${P} من ${GOAL} نقطة اليوم</b></div>
-  <div class="stats"><div class="stat"><b>${streak()}</b><span>أيَّامٌ متتابعة</span></div><div class="stat"><b>${Object.values(S.days).reduce((a,b)=>a+b,0)}</b><span>سؤالًا أجبتِ عنه</span></div><div class="stat"><b>${mast}</b><span>مهارةً فتحتِ أصعبَها، من ${E.SK.length}</span></div></div>`)
-  +(tdue?`<div class="card">${arH(tests)}</div>`:'')+`<div class="card">${arH(zad)}</div><div class="card">${arH(daily)}</div>${quizc}<button class="big alt" id="khr">خريطتي</button>
-  <details class="card"><summary>أريد أن أختار ما أتدرَّب عليه</summary>
-   <div class="row r3" style="margin-top:12px">${chip('qism','الكل','الكلّ')}${chip('qism','لفظي','اللفظيّ')}${chip('qism','كمي','الكمِّيّ')}${chip('qism','مكاني','المكانيّ')}${chip('qism','مرونة','المرونة')}${chip('qism','علمي','العلميّ')}${chip('qism','زيادة','زيادة')}</div><p class="ask" style="font-size:.85rem">«زيادة»: صيغٌ من اختبار القدرات العامَّة، لم ترد في نماذج المستوى الأوَّل.</p>
-   <div class="row r3" style="margin-top:12px">${chip('mustawa',0,'الكلّ')}${chip('mustawa',1,'أيسر')}${chip('mustawa',2,'أصعب')}</div><div style="height:12px"></div>
-   <button class="big alt" id="free">ابدئي</button></details>
-  <button class="big alt" id="prog">تقدُّمي</button>${tdue?'':'<p style="text-align:center"><button class="kb" id="tst">اختبارٌ تجريبيٌّ الآن</button></p>'}
-  <p class="note">تقدُّمكِ محفوظٌ على هذا الجهاز وحده، ولا يُرسَل إلى أيِّ مكان.<br>تدريبٌ منزليٌّ غير رسميّ، لا صلةَ له بموهبة ولا بقياس.</p>`;
-  const $=i=>document.getElementById(i);
+  const more=[S.sday===t&&sb.length?`<button class="btn alt" id="sb">جولةُ معلوماتٍ أخرى</button>`:'',done?`<button class="btn alt" id="go">جلسةٌ أخرى</button>`:'',zd>1?`<button class="btn alt" id="zd">زادٌ آخر</button>`:'',tdue?'':`<button class="btn alt" id="tst">اختبارٌ تجريبيٌّ الآن</button>`].join('');
+  const nt=T.filter(x=>x.ok||!x.lock).length,nd=T.filter(x=>x.ok).length;
+  page(0,`<div class="tri"><section class="card"><div class="course"><div><h2 style="margin:0">المستوى الأوَّل</h2><span class="soft sm">الأيسرُ متقَنٌ في ${ar(mast)} من ${ar(E.SK.length)} مهارة</span></div><div class="pct" style="--v:${pc}">${ar(pc)}٪</div></div>${goal(P0,P0)}<div class="kv" style="margin:14px 0 0"><span>أيَّامٌ متتابعة</span><b>${ar(sr)}</b></div></section>
+  <section class="card"><div class="kv"><h2 style="margin:0">هذا الأسبوع</h2><b>${ar(w.reduce((a,x)=>a+x[0],0))} نقطة</b></div><div class="week"><span class="goalln" style="bottom:${100*GOAL/mx}%"></span>${w.map(x=>`<div>${x[0]?`<span>${ar(x[0])}</span><i style="height:${82*x[0]/mx}%"></i>`:''}</div>`).join('')}</div><div class="days">${w.map(x=>`<span>${x[1].replace(/^ال/,'')}</span>`).join('')}</div></section></div>
+  ${more&&X?`<div class="btns" style="margin-top:20px">${more}</div>`:''}
+  <details class="card" style="margin-top:20px"><summary>أريد أن أختار ما أتدرَّب عليه</summary><div class="chips">${chip('qism','الكل','الكلّ')}${Object.entries(QN).map(([k,v])=>chip('qism',k,v)).join('')}${chip('qism','زيادة','زيادة')}</div><p class="soft sm" style="margin-top:8px">«زيادة»: صيغٌ من اختبار القدرات العامَّة، لم ترد في نماذج المستوى الأوَّل.</p><div class="chips">${chip('mustawa',0,'الأيسر والأصعب')}${chip('mustawa',1,'الأيسر')}${chip('mustawa',2,'الأصعب')}</div><button class="btn" id="free" style="margin-top:16px">ابدئي التدرُّب</button></details>
+  <p class="soft sm" style="margin-top:20px">تقدُّمكِ محفوظٌ على هذا الجهاز وحده، ولا يُرسَل إلى أيِّ مكان. وهذا تدريبٌ منزليٌّ غير رسميّ، لا صلةَ له بموهبة ولا بقياس.</p>`,
+  `<section class="hero"><div class="in"><div class="task lead">${X?`<span class="cp">أتممتِ ${ar(nd)} من ${ar(nt)}</span><div class="tt">${najma('hi',84)}<h1>${X.h}</h1></div><div class="mt">${X.m.filter(Boolean).map(y=>`<span>${ar(y)}</span>`).join('')}</div>${X.d}<button class="btn" id="${X.id}">${X.b}${ic('go')}</button>`:`<div class="tt">${najma('yes',96,'hop')}<h1>أتممتِ مهامَّ اليوم!</h1></div><p>استريحي الآن، ونلتقي غدًا.</p><div class="btns">${more}</div>`}</div><ol class="queue" aria-label="مهامُّ اليوم">${T.map(row).join('')}</ol></div></section>`);
   app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S[b.dataset.k]=b.dataset.k==='mustawa'?+b.dataset.v:b.dataset.v;save();app.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(String(S[x.dataset.k])===x.dataset.v)))});
-  $('zd').onclick=()=>startZad();$('go').onclick=start;$('khr').onclick=()=>kharita();if($('qz'))$('qz').onclick=startQuiz;$('free').onclick=()=>free(pool());$('prog').onclick=progress;$('tst').onclick=startTest;
+  const on=(i,f)=>{if($(i))$(i).onclick=f};on('sb',startSabr);on('zd',()=>startZad());on('go',()=>start());on('qz',startQuiz);on('free',()=>free(pool()));on('tst',startTest);
 }
-
 // الجلسة من المسار (masar.js): مراجعةٌ ودرسان، وما يُزاد فيها يُزاد بحسب الجواب
-function start(){const p=E.plan(LEN);begin(p.steps.map(x=>Object.assign({main:true},x)),p.used)}
+function start(){const p=PL||E.plan(LEN);PL=null;begin(p.steps.map(x=>Object.assign({main:true},x)),p.used)}
 function begin(queue,used){ses={queue,used,i:0,done:0,right:0,missed:[],won:[],L:{},rem:{},remN:0,pts:0};show()}
 // الاختيار الحرّ: من مجموعةٍ بعينها
 function free(p,n=LEN){
@@ -192,8 +132,8 @@ function options(q){const o=q.خيارات.map((t,i)=>({t,ok:i===0}));
 function piece(k){const g=QITA[k];if(!g)return'';
   if(g.جدول)return `<p class="cap">${esc(g.عنوان)}</p><table class="tbl"><thead><tr>${g.أعمدة.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${Object.entries(g.جدول).map(([r,v])=>`<tr><th>${esc(r)}</th>${v.map(x=>`<td>${ar(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   if(g.رسم){const e=Object.entries(g.رسم),top=Math.ceil(Math.max(...e.map(x=>x[1]))/5)*5,y=v=>190-v*170/top;let t='';
-    for(let v=0;v<=top;v+=5)t+=`<line x1="10" x2="322" y1="${y(v)}" y2="${y(v)}" stroke="#d9ccb0" stroke-width="1"/><text x="342" y="${y(v)+5}" font-size="13" text-anchor="middle" fill="#5d503d">${ar(v)}</text>`;
-    e.forEach(([d,v],i)=>{const x=291-i*62;t+=`<rect x="${x-17}" y="${y(v)}" width="34" height="${190-y(v)}" rx="3" fill="#1f6fb3"/><text x="${x}" y="212" font-size="13.5" text-anchor="middle" fill="#2b2218">${esc(d)}</text>`});
+    for(let v=0;v<=top;v+=5)t+=`<line x1="10" x2="322" y1="${y(v)}" y2="${y(v)}" stroke="#d5ddea" stroke-width="1"/><text x="342" y="${y(v)+5}" font-size="13" text-anchor="middle" fill="#5b6884">${ar(v)}</text>`;
+    e.forEach(([d,v],i)=>{const x=291-i*62;t+=`<rect x="${x-17}" y="${y(v)}" width="34" height="${190-y(v)}" rx="3" fill="#785bf0"/><text x="${x}" y="212" font-size="13.5" text-anchor="middle" fill="#211964">${esc(d)}</text>`});
     return `<p class="cap">${esc(g.عنوان)}</p><svg class="ch" viewBox="0 0 360 224" role="img" aria-label="${esc(g.عنوان)}">${t}</svg>`}
   return `<div class="passage"><b>${esc(g.عنوان)}</b>${g.فقرات?g.فقرات.map((p,i)=>`<p><span class="n">(${ar(i+1)})</span> ${esc(p)}</p>`).join(''):esc(g.نص)}</div>`}
 const fig=q=>q.رسمة?`<div class="figbox">${ar2(q.رسمة)}</div>`:'';
@@ -202,44 +142,36 @@ const isFig=t=>String(t).startsWith('<svg'), opt=t=>isFig(t)?t:ar(esc(t)), ans=q
 const kayf=s=>{const k=KAYF[s];return `<div class="kayf"><b>كيف أفكِّر؟</b><ol>${k[0].map(x=>`<li>${ar(esc(x))}</li>`).join('')}</ol><p><b>مثال:</b> ${ar(esc(k[1]))}</p></div>`};
 const brief=q=>q.رسمة||isFig(q.خيارات[0])?ar(esc(q.طلب||''))+fig(q):q.مقارنة?(q.نص?bare(q.نص)+' ':'')+q.مقارنة.map(bare).join(' ، '):bare(q.نص);
 
-const DOTS=n=>`<span class="dots" aria-label="${ar(n)} من ${ar(E.RUN)}">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+const DOTS=n=>`<span class="dots" role="img" aria-label="${ar(n)} من ${ar(E.RUN)}">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+const quitQ=()=>dialog(ses.quiz?'أتريدين ترك التحدِّي؟ لن تُحسب نتيجته.':ses.test?'أتريدين ترك الاختبار؟ لن تُحسب نتيجته.':'أتريدين إنهاء الجلسة؟ ما أجبتِ عنه محفوظ.','نعم',home);
 function show(){
-  const it=ses.queue[ses.i];
-  if(it.html){app.innerHTML=it.html()+`<button class="big next" id="nx">${it.btn||'فهمتُ'}</button>`;window.scrollTo(0,0);document.getElementById('nx').onclick=next;return}
-  const q=it.q,opts=options(q),L=it.k==='les';
-  if(!ses.test&&!it.z&&((L&&!ses.L[it.s])||!S.kayf[q.مهارة])&&!it.kf){it.kf=1;S.kayf[q.مهارة]=1;save();app.innerHTML=`<div class="card">${L?'<h2 style="margin-top:0">درسٌ جديد</h2>':''}<span class="tag ${q.قسم}">${esc(q.مهارة)}</span>${kayf(q.مهارة)}${L?`<p class="ask">ثلاثُ إصاباتٍ متتابعة تُتمُّ الدرس ${DOTS(0)}</p>`:''}<button class="big next" id="nx">فهمتُ، إلى السؤال</button></div>`;window.scrollTo(0,0);document.getElementById('nx').onclick=show;return}
-  const cntQ=ses.test?ses.total:ses.queue.filter(x=>!x.html).length;
+  const it=ses.queue[ses.i],cntQ=ses.test?ses.total:ses.queue.filter(x=>!x.html).length,T=top_(ses.done,cntQ,ses.quiz?`<span class="tm" id="tm">${ar(mmss(ses.lim-(Date.now()-ses.t0)/1000))}</span>`:'');
+  const intro=(h,b,f)=>{app.innerHTML=T+`<main class="stage">${h}</main>`+act(`<button class="btn next" id="nx">${b}</button>`);window.scrollTo(0,0);$('quit').onclick=quitQ;$('nx').onclick=f};
+  if(it.html)return intro(it.html(),it.btn||'فهمتُ',next);
+  const q=it.q,opts=options(q),L=it.k==='les',tag=`<span class="tag">${ti(q.قسم||'bag')}${esc(q.مهارة)}</span>`;
+  if(!ses.test&&!it.z&&((L&&!ses.L[it.s])||!S.kayf[q.مهارة])&&!it.kf){it.kf=1;S.kayf[q.مهارة]=1;save();return intro(`<div class="mat"><div class="intro">${najma('think',72)}<div><h1>${L?'درسٌ جديد':'قبل أن تبدئي'}</h1><div class="lab" style="margin:0">${tag}</div></div></div>${kayf(q.مهارة)}${L?`<p class="soft" style="margin-top:16px">ثلاثُ إصاباتٍ متتابعة تُتمُّ الدرس ${DOTS(0)}</p>`:''}</div>`,'فهمتُ، إلى السؤال',show)}
   it.t0=Date.now();
   const cls=['التناظر اللفظي','العلاقات الثلاثيَّة','الفئة المناسبة'].includes(q.مهارة)?'pair':(/^[0-9 ،؟×÷=]+$/.test(q.نص)?'seq':'');
-  const pas=q.قطعة?piece(q.قطعة):'';
-  const cmp=q.مقارنة?`<table class="cmp"><tr><th>القيمة الأولى</th><th>القيمة الثانية</th></tr><tr>${q.مقارنة.map(v=>`<td>${ar(esc(v))}</td>`).join('')}</tr></table>`:'';
-  app.innerHTML=`<div class="top"><button class="x" id="quit" aria-label="إنهاء الجلسة">✕</button><div class="bar"><i style="width:${Math.round(100*ses.done/cntQ)}%"></i></div>${ses.quiz?`<span class="tm" id="tm">${ar(mmss(ses.lim-(Date.now()-ses.t0)/1000))}</span>`:''}<span style="font-size:.9rem;color:var(--soft)">${ar(Math.min(ses.done+1,cntQ))} / ${ar(cntQ)}</span></div>
-  <div class="card"><span class="tag ${q.قسم||''}" ${it.z?'style="background:var(--acc)"':''}>${esc(q.مهارة)}</span>${L?`<span class="lbl">درس</span>${DOTS((ses.L[it.s]||{run:0}).run)}`:it.retry?'<span class="again">سؤالٌ آخرُ مثلُه</span>':it.rem?'<span class="again">نرجع خطوة</span>':''}
-  ${pas}${q.طلب?`<p class="ask" ${q.نص?'':'style="font-size:1.2rem;color:var(--ink);font-weight:600"'}>${ar(esc(q.طلب))}</p>`:''}${fig(q)}
-  ${q.نص?`<div class="stem ${cls}">${mk(q.نص)}</div>`:""}${cmp}
-  <div class="opts ${isFig(opts[0].t)?'g':''}">${opts.map((o,i)=>`<button class="opt" data-ok="${o.ok?1:0}" ${isFig(o.t)?`aria-label="الخيار ${i+1}"`:''}>${opt(o.t)}</button>`).join('')}</div>${ses.test||it.z?'':'<button class="kb" id="kb">كيف أفكِّر؟</button><div id="kf"></div>'}
-  <div id="fb"></div></div>`;
-  window.scrollTo(0,0);
-  document.getElementById('quit').onclick=()=>dialog(ses.quiz?'أتريدين ترك التحدِّي؟ لن تُحسب نتيجته.':ses.test?'أتريدين ترك الاختبار؟ لن تُحسب نتيجته.':'أتريدين إنهاء الجلسة؟ ما أجبتِ عنه محفوظ.','نعم',home);
-  if(!ses.test&&!it.z)document.getElementById('kb').onclick=()=>{const k=document.getElementById('kf');k.innerHTML=k.innerHTML?'':kayf(q.مهارة)};
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>ses.test?choose(b,it):answer(b,it));
+  const cmp=q.مقارنة?`<table class="cmp"><tr><th>القيمة الأولى</th><th>القيمة الثانية</th></tr><tr>${q.مقارنة.map(v=>`<td>${ar(esc(v))}</td>`).join('')}</tr></table>`:'', mat=(q.قطعة?piece(q.قطعة):'')+fig(q);
+  const ql=`<div class="lab">${tag}${L?`<span class="soft">درس ${DOTS((ses.L[it.s]||{run:0}).run)}</span>`:it.retry?'<span class="again">سؤالٌ آخرُ مثلُه</span>':it.rem?'<span class="again">نرجع خطوة</span>':''}</div>${q.طلب?`<p class="ask ${q.نص?'':'main'}">${ar(esc(q.طلب))}</p>`:''}${q.نص?`<div class="stem ${cls}">${mk(q.نص)}</div>`:''}${cmp}`;
+  app.innerHTML=T+`<main class="stage two"><section class="mat">${mat||ql}</section><section class="panel">${mat?ql:''}<div class="opts ${isFig(opts[0].t)?'g':''}">${optBtns(opts,o=>o)}</div><div id="fb"></div><div id="kf"></div></section></main>`+act(`<button class="btn next" id="nx" disabled>${ses.test?(ses.i===ses.total-1?(ses.quiz?'أنهي التحدِّي':'أنهي الاختبار'):'التالي'):'تحقَّقي'}</button>`,ses.test||it.z?'':`<button class="txt" id="kb">${ic('bulb')}كيف أفكِّر؟</button>`);
+  window.scrollTo(0,0);$('quit').onclick=quitQ;
+  if($('kb'))$('kb').onclick=()=>{const k=$('kf');k.innerHTML=k.innerHTML?'':kayf(q.مهارة);if(k.innerHTML)k.scrollIntoView({block:'nearest',behavior:'smooth'})};
+  // تختار وتغيِّر ما شاءت، ثم تتحقَّق: كما في الاختبار
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{app.querySelectorAll('.opt').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)});const nx=$('nx');nx.disabled=false;nx.onclick=()=>ses.test?choose(b,it):answer(b,it)});
 }
-// في الاختبار: تختار وتغيِّر ما شاءت، ثم التالي، بلا حكم
-function choose(btn,it){
-  app.querySelectorAll('.opt').forEach(b=>{b.classList.toggle('sel',b===btn);b.setAttribute('aria-pressed',b===btn)});
-  document.getElementById('fb').innerHTML=`<button class="big next" id="nx">${ses.i===ses.total-1?(ses.quiz?'أنهي التحدِّي':'أنهي الاختبار'):'التالي'}</button>`;const nx=document.getElementById('nx');nx.scrollIntoView({block:'nearest',behavior:'smooth'});
-  nx.onclick=()=>{const ok=btn.dataset.ok==='1',b=ses.by[it.q.مهارة]=ses.by[it.q.مهارة]||[0,0];b[1]++;if(ok){b[0]++;ses.right++}else ses.missed.push(it.q);ses.log=(ses.log||[]).concat([[it.q,ok,Date.now()-it.t0]]);ses.done++;ses.i++;ses.i<ses.total?show():finishTest()};
-}
+function choose(btn,it){const ok=btn.dataset.ok==='1',b=ses.by[it.q.مهارة]=ses.by[it.q.مهارة]||[0,0];b[1]++;if(ok){b[0]++;ses.right++}else ses.missed.push(it.q);ses.log=(ses.log||[]).concat([[it.q,ok,Date.now()-it.t0]]);ses.done++;ses.i++;ses.i<ses.total?show():finishTest()}
+const endPage=(html,btns)=>{app.innerHTML=`<main class="wrap narrow stack">${html}<div class="btns">${btns}</div></main>`;window.scrollTo(0,0);grow();const b=$('hm');if(b)b.onclick=home;if($('khr'))$('khr').onclick=()=>kharita()};
+const res=(h,r,n,s)=>`<div class="res">${najma(r/n>=.8?'yes':'hi',96,'hop')}<h1>${h}</h1><div class="n">${ar(r)} <small>من ${ar(n)}</small></div><p class="soft">${ar(s)}</p></div>`;
 function finishTest(){
   stopTm();const log=ses.log||[],late=ses.total-log.length,quiz=ses.quiz;
   log.forEach(([q,ok,ms])=>{grade(q,ok,ms);E.grade(q,ok,{rushed:E.rushed(q,ms)})});const sec=Math.round((Date.now()-ses.t0)/1000);
   if(quiz)S.quiz.push({t:today(),right:ses.right,n:ses.total,sec:Math.min(sec,ses.lim)});else S.tests.push({t:today(),right:ses.right,n:ses.total,sec,by:ses.by});
   pts(quiz?ses.right:GOAL/2);save();
-  const weak=Object.entries(ses.by).filter(([,v])=>v[0]<v[1]).map(e=>e[0]);
-  app.innerHTML=arH(`<div class="star">🌟</div><h1>${quiz?(late?'انتهى الوقت':'أتممتِ التحدِّي'):'أتممتِ الاختبار'}</h1><p class="sub">أصبتِ في ${ses.right} من ${ses.total}${quiz&&late?`، وما لم تصلي إليه ${late}`:''}، في ${mins(Math.min(sec,ses.lim||1e9)/60)}.${log.length?`<br>في الاختبار الحقيقيِّ نحو دقيقةٍ ونصفٍ لكلِّ سؤال، وأنتِ استغرقتِ نحو ${spq(sec/log.length)}.`:''}</p>`)+(weak.length?`<div class="card"><h2 style="margin-top:0">ما نبدأ به</h2><p style="margin:0">${weak.map(esc).join('، ')}.</p><p class="ask">ستأتي هذه أوَّلًا في جلساتكِ القادمة.</p></div><div class="card"><h2 style="margin-top:0">انظري إلى ما فاتكِ</h2>${ses.missed.map(q=>`<div class="miss">${brief(q)}<br><span class="r">${ans(q)}</span><br>${ar(esc(q.شرح))}</div>`).join('')}</div>`:'')+`<button class="big" id="hm">الرئيسة</button>`;
-  ses=null;window.scrollTo(0,0);document.getElementById('hm').onclick=home;
+  const weak=Object.entries(ses.by).filter(([,v])=>v[0]<v[1]).map(e=>e[0]),P1=S.pts[dkey(today())]||0;
+  endPage(res(quiz?(late?'انتهى الوقت':'أتممتِ التحدِّي'):'أتممتِ الاختبار',ses.right,ses.total,`${quiz&&late?`ما لم تصلي إليه: ${late}. `:''}في ${mins(Math.min(sec,ses.lim||1e9)/60)}.${log.length?` في الاختبار الحقيقيِّ نحو دقيقةٍ ونصفٍ لكلِّ سؤال، وأنتِ استغرقتِ نحو ${spq(sec/log.length)}.`:''}`)+`<div class="card">${goal(P1-(ses.pts||0),P1)}</div>`+(weak.length?`<div class="card"><h2>ما نبدأ به</h2><p>${weak.map(esc).join('، ')}.</p><p class="soft sm">ستأتي هذه أوَّلًا في جلساتكِ القادمة.</p></div><div class="card"><h2>انظري إلى ما فاتكِ</h2>${ses.missed.map(q=>`<div class="miss">${brief(q)}<br><span class="r">${ans(q)}</span><br>${ar(esc(q.شرح))}</div>`).join('')}</div>`:''),'<button class="btn" id="hm">إلى مهامِّ اليوم</button>');
+  ses=null;
 }
-
 const next=()=>{ses.i++;ses.i<ses.queue.length?show():finish()};
 const after=(...x)=>ses.queue.splice(ses.i+1,0,...x);
 // ما زاد على الحدِّ يُسقط من آخر المراجعة، ويبقى موعدُه كما هو
@@ -248,14 +180,14 @@ const trim=()=>{for(let i=ses.queue.length-1;i>ses.i&&ses.queue.filter(x=>!x.htm
 function remedy(q,back){
   ses.rem[q.مهارة]=1;ses.remN++;const r=E.remedy(q,ses.used),out=[];
   if(r.n){const z=r.z;if(z){S.zneed=[...new Set([...r.n.zn,...S.zneed])].slice(0,4)}
-    out.push({btn:'هيَّا',html:()=>`<div class="card"><h2 style="margin-top:0">لنرجع خطوةً واحدة</h2><p>«${esc(q.مهارة)}» تقوم على: <b>${esc(r.n.n)}</b>. نراجعها سريعًا، ثم نعود وهي أسهل.</p>${z?`<table class="learn">${z.map(f=>`<tr><td>${ar(esc(f.q))}</td><td>${ar(esc(f.a))}</td></tr>`).join('')}</table>`:kayf(r.q[0].مهارة)}</div>`});
+    out.push({btn:'هيَّا',html:()=>`<div class="card"><div class="intro">${najma('think',60)}<h2>لنرجع خطوةً واحدة</h2></div><p>«${esc(q.مهارة)}» تقوم على: <b>${esc(r.n.n)}</b>. نراجعها سريعًا، ثم نعود وهي أسهل.</p>${z?`<table class="learn">${z.map(f=>`<tr><td>${ar(esc(f.q))}</td><td>${ar(esc(f.a))}</td></tr>`).join('')}</table>`:kayf(r.q[0].مهارة)}</div>`});
     if(z)E.shuffle(z).forEach(f=>out.push({k:'rem',rem:1,z:f,s:f.n,q:{id:'z',مهارة:f.n,نص:f.q,خيارات:zlist(f),شرح:''}}));else r.q.forEach(x=>out.push({k:'rev',rem:1,s:x.مهارة,q:x}))}
-  else{const x=r.ex;out.push({btn:'فهمتُ، سأجرِّب',html:()=>`<div class="card"><h2 style="margin-top:0">نحلُّ واحدًا معًا</h2>${x.قطعة?piece(x.قطعة):''}<div class="stem">${brief(x)}</div><p><b>الجواب:</b> ${ans(x)}</p><p>${ar(esc(x.شرح))}</p>${kayf(x.مهارة)}</div>`})}
+  else{const x=r.ex;out.push({btn:'فهمتُ، سأجرِّب',html:()=>`<div class="card"><h2>نحلُّ واحدًا معًا</h2>${x.قطعة?piece(x.قطعة):''}<div class="stem">${brief(x)}</div><p><b>الجواب:</b> ${ans(x)}</p><p>${ar(esc(x.شرح))}</p>${kayf(x.مهارة)}</div>`})}
   if(back)out.push({k:'rev',retry:true,s:q.مهارة,q:E.real(E.pick(q.مهارة,1,ses.used,q),ses.used)});return out}
 
 function answer(btn,it){
-  const q=it.q,ok=btn.dataset.ok==='1',ms=Date.now()-it.t0,src=byId[q.id],fast=!it.z&&E.rushed(q,ms),s=q.مهارة;let ev='';
-  app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.ok==='1')b.classList.add('ok')});
+  const q=it.q,ok=btn.dataset.ok==='1',ms=Date.now()-it.t0,src=byId[q.id],fast=!it.z&&E.rushed(q,ms),s=q.مهارة;let ev='',L_=null;const p0=ses.pts||0;
+  app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;b.classList.remove('sel');if(b.dataset.ok==='1')b.classList.add('ok')});
   if(!ok)btn.classList.add('no');
   ses.done++;
   if(it.z)zgrade(it.z,ok,ms);
@@ -264,10 +196,10 @@ function answer(btn,it){
   if(ok&&!fast)pts(it.z||src.مستوى<2?1:2);
   const bad=it.z?0:E.peek(s).bad,room=ses.queue.length<LEN+10,canRem=!it.z&&!ok&&!ses.rem[s]&&ses.remN<2&&room;
   if(it.k==='les'){
-    const L=ses.L[s]=ses.L[s]||{n:0,run:0,bad:0};L.n++;L.run=ok&&!fast?L.run+1:ok?L.run:0;L.bad=ok?0:L.bad+1;
+    const L=L_=ses.L[s]=ses.L[s]||{n:0,run:0,bad:0};L.n++;L.run=ok&&!fast?L.run+1:ok?L.run:0;L.bad=ok?0:L.bad+1;
     ses.queue=ses.queue.filter((x,i)=>i<=ses.i||!(x.k==='les'&&x.s===s));
     if(L.run>=E.RUN||ev==='easy'){}
-    else if(L.n>=E.LESMAX){const k=E.sk(s);k.fail++;k.les=1;after({btn:'نكمل',html:()=>`<div class="card"><h2 style="margin-top:0">نتركها اليوم</h2><p>«${esc(s)}» تحتاج إلى وقت، وهذا طبيعيّ. نعود إليها غدًا، وستجدينها أهون.</p></div>`})}
+    else if(L.n>=E.LESMAX){const k=E.sk(s);k.fail++;k.les=1;after({btn:'نكمل',html:()=>`<div class="card"><h2>نتركها اليوم</h2><p>«${esc(s)}» تحتاج إلى وقت، وهذا طبيعيّ. نعود إليها غدًا، وستجدينها أهون.</p></div>`})}
     else{const add=[];let a=q;for(let i=0;i<Math.min(E.RUN-L.run,E.LESMAX-L.n);i++){const b=E.pick(s,1,ses.used,a);add.push({k:'les',s,q:E.real(b,ses.used),main:true});a=b}
       after(...(L.bad>=2&&canRem?remedy(q,false):[]),...add)}}
   else if(!ok&&!it.z&&!it.rem){
@@ -276,12 +208,13 @@ function answer(btn,it){
       ses.queue.splice(j,0,{k:'rev',retry:true,s,q:E.real(E.pick(s,E.peek(s).lvl?src.مستوى:1,ses.used,q),ses.used)})}}
   if(ev==='easy'||ev==='full'){pts(ev==='easy'?3:5);ses.won.push([s,ev])}
   trim();save();
-  const good=['أحسنتِ!','صحيح!','ممتاز!','إجابةٌ موفَّقة!'][Math.floor(Math.random()*4)],wait=fast&&!ok;
-  const won=ev==='easy'?`<div class="won">🌟 أتقنتِ الأيسرَ من «${esc(s)}»، وفُتح لكِ الأصعب.</div>`:ev==='full'?`<div class="won">🏅 أتقنتِ «${esc(s)}»!</div>`:'';
-  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?good:isFig(q.خيارات[0])?'ليس هذا. الجوابُ هو الأخضر.':'ليس هذا. الجواب: '+ar(esc(q.خيارات[0]))}</b>${ar(esc(q.شرح))}${wait?'<br>أجبتِ بسرعة. اقرئي الشرحَ على مهل.':fast&&ok?'<br>تمهَّلي في القراءة؛ فالجوابُ السريعُ جدًّا لا يُحسب في الإتقان.':''}</div>${won}<button class="big next" id="nx" ${wait?'disabled':''}>${ses.i>=ses.queue.length-1?'انتهت الجلسة':'التالي'}</button>`;
-  const nx=document.getElementById('nx');nx.onclick=next;if(wait)setTimeout(()=>{nx.disabled=false},4000);nx.scrollIntoView({block:'nearest',behavior:'smooth'});
+  const good=['أحسنتِ!','صحيح!','ممتاز!','إجابةٌ موفَّقة!'][Math.floor(Math.random()*4)],wait=fast&&!ok,gain=ses.pts-p0;
+  const won=ev==='easy'?`<div class="won">${ic('star')}<span>أتقنتِ الأيسرَ من «${esc(s)}»، وفُتح لكِ الأصعب.</span></div>`:ev==='full'?`<div class="won">${ic('star')}<span>أتقنتِ «${esc(s)}»!</span></div>`:'';
+  $('fb').innerHTML=`<div class="why ${ok?'ok':'no'}">${ok?'':`<b style="display:block">${isFig(q.خيارات[0])?'الجوابُ هو الأخضر.':'الجواب: '+ar(esc(q.خيارات[0]))}</b> `}${ar(esc(q.شرح))}${wait?'<br>أجبتِ بسرعة. اقرئي الشرحَ على مهل.':fast&&ok?'<br>تمهَّلي في القراءة؛ فالجوابُ السريعُ جدًّا لا يُحسب في الإتقان.':''}</div>${won}`;
+  $('act').classList.add(ok?'ok':'no');if($('kb'))$('kb').remove();$('kf').innerHTML='';$('vd').innerHTML=ok?`${najma('yes',52,'hop')}${good}${gain?` +${ar(gain)}`:''}`:`${najma('think',52)}ليس هذا`;
+  if(L_&&ok!==null){const d=app.querySelector('.lab .dots');if(d)d.outerHTML=DOTS(Math.min(E.RUN,L_.run))}
+  const nx=$('nx');nx.textContent=ses.i>=ses.queue.length-1?'إنهاء الجلسة':'التالي';nx.disabled=wait;nx.onclick=next;if(wait)setTimeout(()=>{nx.disabled=false},4000);$('fb').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
-
 // سجلُّ السؤال نفسِه (وأمَّا الإتقانُ فللمهارة، في masar.js)
 function grade(q,ok,ms){
   const t=today(),c=S.cards[q.id]||(S.cards[q.id]={box:0,due:t,right:0,wrong:0});c.last=Date.now();
@@ -291,41 +224,61 @@ function grade(q,ok,ms){
 }
 
 function finish(){
-  const n=ses.n||0,all=n&&ses.right===n,k=dkey(today());S.jalsa[k]=(S.jalsa[k]||0)+1;if(all)pts(3);save();const m=ses.missed,w=ses.won,P=S.pts[k]||0;
-  app.innerHTML=arH(`<div class="star">${all?'🌟':'✨'}</div><h1>${all?'جلسةٌ كاملة!':'أتممتِ الجلسة'}</h1>
-  <p class="sub">أصبتِ في ${ses.right} من ${n}، وكسبتِ ${np(ses.pts).replace('نقطتان','نقطتين')}${P>=GOAL?'. وبلغتِ هدفَ اليوم!':''}</p>
-  ${w.length?`<div class="won">${w.map(([s,e])=>e==='full'?`🏅 أتقنتِ «${esc(s)}»`:`🌟 أتقنتِ الأيسرَ من «${esc(s)}»`).join('<br>')}</div>`:''}`)+`
-  ${m.length?`<div class="card"><h2 style="margin-top:0">انظري إليها مرَّةً أخرى</h2>${m.map(q=>`<div class="miss">${brief(q)}<br><span class="r">${ans(q)}</span></div>`).join('')}</div>`:''}
-  <div style="height:14px"></div><button class="big" id="hm">الرئيسة</button><div style="height:12px"></div><button class="big alt" id="khr">خريطتي</button>`;
-  window.scrollTo(0,0);document.getElementById('khr').onclick=()=>kharita();document.getElementById('hm').onclick=home;
+  const n=ses.n||0,all=n&&ses.right===n,k=dkey(today());S.jalsa[k]=(S.jalsa[k]||0)+1;if(all)pts(3);save();const m=ses.missed,w=ses.won,P1=S.pts[k]||0;
+  endPage(res(all?'جلسةٌ كاملة!':'أتممتِ الجلسة',ses.right,n,`كسبتِ ${np(ses.pts).replace('نقطتان','نقطتين')}${P1>=GOAL?'، وبلغتِ هدفَ اليوم!':'.'}`)+`<div class="card">${goal(P1-ses.pts,P1)}</div>${w.map(([s,e])=>`<div class="won" style="margin:0">${ic('star')}<span>${e==='full'?'أتقنتِ':'أتقنتِ الأيسرَ من'} «${esc(s)}»</span></div>`).join('')}${m.length?`<div class="card"><h2>انظري إليها مرَّةً أخرى</h2>${m.map(q=>`<div class="miss">${brief(q)}<br><span class="r">${ans(q)}</span></div>`).join('')}</div>`:''}`,'<button class="btn" id="hm">إلى مهامِّ اليوم</button><button class="btn alt" id="khr">خريطتي</button>');
 }
-
 /* ───── خريطتي ───── */
 const NAMES=['لم نبدأ','نتعلَّمها','أُتقن أيسرُها','راسخة'];
 function nstate(n){const z=E.facts(n);if(z.length){const b=z.map(f=>(S.zad[f.id]||{}).box||0),a=b.filter(x=>x).length;return!a?0:b.filter(x=>x>1).length/b.length>=.8?3:a===b.length?2:1}
   const sk=E.nodeSkills(n);if(sk.length===1&&Q.filter(q=>q.مهارة===sk[0]).length===n.c.length)return E.state(sk[0]);
   let r=0,w=0;n.c.forEach(i=>{const c=S.cards[i];if(c){r+=c.right;w+=c.wrong}});return!r&&!w?0:r>=4&&r/(r+w)>=.8?3:r>=2&&r/(r+w)>=.6?2:1}
-let kb=0;
+let kb=0;const CW=150,GAP=36,RH=55;
+// الطبقاتُ من اليمين إلى اليسار: الأساسُ أوَّلًا، وكلُّ عمودٍ يقوم على ما قبله. ويُرتَّب العمودُ بمتوسِّط جيرانه ليقلَّ تقاطع الخطوط
+function layout(N){const by=Object.fromEntries(N.map(n=>[n.id,n])),C=[];N.forEach(n=>(C[n.x]=C[n.x]||[]).push(n));const H=Math.max(...C.map(c=>c.length)),pos={},kids={};N.forEach(n=>n.p.forEach(p=>(kids[p]=kids[p]||[]).push(n.id)));
+  const put=c=>c.forEach((n,i)=>pos[n.id]=(H-c.length)/2+i);C.forEach(put);const sc=(n,f)=>{const l=f(n);return l.length?l.reduce((a,i)=>a+pos[i],0)/l.length:pos[n.id]};
+  for(let k=0;k<12;k++){const f=k%2?n=>kids[n.id]||[]:n=>n.p,o=k%2?C.slice().reverse():C;o.forEach(c=>{const v=new Map(c.map(n=>[n,sc(n,f)]));c.sort((a,b)=>v.get(a)-v.get(b));put(c)})}
+  const W=C.length*CW+(C.length-1)*GAP+32;return{by,pos,W,H:H*RH+24,x:n=>W-16-CW-n.x*(CW+GAP),y:n=>12+pos[n.id]*RH}}
 function kharita(sel){
-  const N=E.NODES.filter(n=>n.b===kb),C=N.filter(n=>n.zn.length||n.c.length),by=k=>E.NB[kb+k],base=n=>{const o=new Set();let c=n.p.map(by);while(c.length){const x=[];for(const m of c){if(m.zn.length||m.c.length)o.add(m);else x.push(...m.p.map(by))}c=x}return[...o]};
-  const n=sel&&by(sel),up=n?base(n):[],btn=x=>`<button class="kn s${nstate(x)} ${n===x?'sel':up.includes(x)?'up':''}" data-n="${x.id}">${esc(x.n)}</button>`;
-  const isB=x=>x.zn.length||x.t!=='ص';
-  app.innerHTML=`<h1>خريطتي</h1><p class="sub">الأساسُ أوَّلًا، وعليه تقوم أسئلةُ الاختبار. اضغطي على واحدة.</p>
-  <div class="row r3">${window.KHA.map((k,i)=>`<button class="chip" data-b="${i}" aria-pressed="${i===kb}">${k.اسم}</button>`).join('')}</div>
-  <p class="key">${NAMES.map((x,i)=>`<span><i class="s${i}"></i>${x}</span>`).join('')}</p>
-  ${n?`<div class="card" id="kd"><h2 style="margin-top:0">${esc(n.n)}</h2><p style="margin:0">${ar(esc(n.d))}</p>${up.length?`<p class="ask">تقوم على: ${up.map(x=>`<b>${esc(x.n)}</b> (${NAMES[nstate(x)]})`).join('، ')}</p>`:''}<button class="big" id="tr">تدرَّبي عليها</button></div>`:''}
-  <h2>الأساس</h2><div class="kh">${C.filter(isB).map(btn).join('')}</div><h2>أسئلةُ الاختبار</h2><div class="kh">${C.filter(x=>!isB(x)).sort((a,b)=>a.x-b.x).map(btn).join('')}</div><button class="big alt" id="hm">الرئيسة</button>`;
-  app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{kb=+b.dataset.b;kharita();window.scrollTo(0,0)});
-  app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{kharita(b.dataset.n);document.getElementById('kd').scrollIntoView({block:'center'})});
-  if(n)document.getElementById('tr').onclick=()=>n.zn.length?startZad(n.zn):free(n.c.map(i=>byId[i]),8);
-  document.getElementById('hm').onclick=home;if(!sel)window.scrollTo(0,0);
+  const N=E.NODES.filter(n=>n.b===kb),G=layout(N),n=sel&&G.by[sel],up=new Set();if(n){const go=i=>{if(!up.has(i)){up.add(i);G.by[i].p.forEach(go)}};go(n.id)}
+  const tr=x=>x.zn.length||x.c.length,b=n?baseOf(n):[],old=app.querySelector('.gbox'),sl=old?old.scrollLeft:null;
+  page(1,`<div class="head"><h1>خريطتي</h1><div class="leg">${NAMES.map((x,i)=>`<span><i class="${i?'l'+i:''}"></i>${x}</span>`).join('')}<span><i style="border-style:dashed"></i>فكرةٌ بلا تمرين</span></div></div>
+  <p class="soft">من اليمين إلى اليسار: كلُّ مهارةٍ تقوم على ما قبلها. اضغطي على واحدةٍ لتري ما تحتاج إليه.</p>
+  <div class="chips">${window.KHA.map((k,i)=>`<button class="chip" data-b="${i}" aria-pressed="${i===kb}">${k.اسم}</button>`).join('')}</div>
+  ${n?`<div class="card" id="kd" style="margin-top:14px"><div class="head"><h2>${esc(n.n)}</h2>${tr(n)?`<button class="btn" id="tr">تدرَّبي عليها</button>`:''}</div><p>${ar(esc(n.d))}</p>${b.length?`<p class="pre" style="margin-top:8px">تقوم على: ${b.map(x=>{const y=nstate(x)>1;return`<span class="${y?'y':''}">${ic(y?'check':'ring')}${esc(x.n)}</span>`}).join('')}</p>`:''}</div>`:''}
+  <div class="gbox"><div class="graph ${n?'pick':''}" style="width:${G.W}px;height:${G.H}px"><svg width="${G.W}" height="${G.H}" aria-hidden="true">${N.flatMap(c=>c.p.map(i=>{const p=G.by[i],x1=G.x(p),y1=G.y(p)+23,x2=G.x(c)+CW,y2=G.y(c)+23,m=GAP*.9;return`<path class="${up.has(c.id)&&up.has(i)?'on':''}" d="M${x1} ${y1}C${x1-m} ${y1} ${x2+m} ${y2} ${x2} ${y2}"/>`})).join('')}</svg>
+  ${N.map(x=>`<button class="kn ${tr(x)?'s'+nstate(x):'f'} ${up.has(x.id)?'on':''} ${n===x?'sel':''}" data-n="${x.id}" aria-label="${esc(x.n)}، ${tr(x)?NAMES[nstate(x)]:'فكرة'}" style="left:${G.x(x)}px;top:${G.y(x)}px;width:${CW}px;height:46px">${esc(x.n)}</button>`).join('')}</div></div>`);
+  const g=app.querySelector('.gbox');g.scrollLeft=sl===null?g.scrollWidth:sl;if(n){const x=G.x(n);if(x<g.scrollLeft||x+CW>g.scrollLeft+g.clientWidth)g.scrollLeft=x-(g.clientWidth-CW)/2}
+  app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{kb=+b.dataset.b;app.innerHTML='';kharita()});
+  app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>kharita(b.dataset.n===sel?undefined:b.dataset.n));
+  if($('tr'))$('tr').onclick=()=>n.zn.length?startZad(n.zn):free(n.c.map(i=>byId[i]),8);
 }
-
 /* ───── الزاد: معلوماتٌ تُحفظ ثم تُستخرج بسرعة ───── */
 const zlist=f=>[f.a,...(f.w||E.shuffle([...new Set(ZAD[f.g].بنود.map(b=>b[1]))].filter(x=>x!==f.a)).slice(0,3))],zopts=f=>E.shuffle(zlist(f));
 // ترتفع المعلومةُ درجةً في اليوم على الأكثر، ولا ترتفع إن أبطأت: المرادُ الحضورُ السريع
 function zgrade(f,ok,ms){const t=today(),c=S.zad[f.id]||(S.zad[f.id]={box:0,due:t});
   if(!ok){c.box=1;c.due=t+DAY}else if(c.due<=t){if(ms<10000||!c.box)c.box=Math.min(c.box+1,IVL.length-1);c.due=t+(ms<10000?IVL[c.box]:1)*DAY}}
+/* ───── جولة المعلومات: سبرٌ سريعٌ لما تحفظه قبل أن نعلِّمها ───── */
+// من كلِّ مجموعةٍ معلومتان لم ترهما: ما عرفته حالًا يُراجَع بعد أيَّام، والمجموعةُ التي جهلتها تتقدَّم في الزاد
+const NSB=15,fresh=g=>ZF.filter(f=>f.g===g&&!S.zad[f.id]),sabrG=()=>ZAD.map((g,i)=>i).filter(i=>S.sabr[ZAD[i].اسم]===undefined&&fresh(i).length>2);
+function startSabr(){
+  const gs=sabrG().slice(0,NSB),q=gs.flatMap(g=>shuffle(fresh(g)).slice(0,2));
+  ses={sabr:true,queue:shuffle(q).map(f=>({f})),i:0,total:q.length,right:0,g:{},miss:{}};showSabr();
+}
+function showSabr(){
+  const it=ses.queue[ses.i],f=it.f,o=zopts(f);it.t0=Date.now();
+  app.innerHTML=top_(ses.i,ses.total)+`<main class="stage two"><section class="mat"><div class="lab"><span class="tag">${ti('bag')}${esc(ZAD[f.g].اسم)}</span></div><div class="zad">${ar(esc(f.q))}</div></section><section class="panel"><div class="opts">${optBtns(o,x=>({t:x,ok:x===f.a}))}</div><button class="btn alt dk" id="dk">لا أعرفها</button></section></main>`;
+  window.scrollTo(0,0);$('quit').onclick=()=>dialog('أتريدين إنهاء الجولة؟ ما أجبتِ عنه محفوظ.','نعم',home);
+  const done=b=>{const ok=!!b&&b.dataset.ok==='1',ms=Date.now()-it.t0,n=f.n,c=ses.g[n]||(ses.g[n]=[0,0]),s=ses;
+    app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ok')});$('dk').disabled=true;if(b&&!ok)b.classList.add('no');
+    c[0]++;if(ok){c[1]++;ses.right++;const x=ms<10000?3:1;S.zad[f.id]={box:x,due:today()+IVL[x]*DAY}}else ses.miss[n]=1;
+    if(c[0]===2)S.sabr[n]=c[1];save();
+    setTimeout(()=>{if(ses!==s)return;ses.i++;ses.i<ses.queue.length?showSabr():finishSabr()},ok?650:1800)};
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>done(b));$('dk').onclick=()=>done(null);
+}
+function finishSabr(){
+  S.sday=today();pts(5);save();const P1=S.pts[dkey(today())]||0,m=Object.keys(ses.miss),k=Object.keys(ses.g).filter(n=>!ses.miss[n]);
+  endPage(res('أتممتِ الجولة',ses.right,ses.total,`معلومةً تعرفينها. وكسبتِ ${np(5)}.`)+`<div class="card">${goal(P1-5,P1)}</div>${k.length?`<div class="card"><h2>تعرفينها جيِّدًا</h2><div class="tags">${k.map(n=>`<span class="tag">${esc(n)}</span>`).join('')}</div></div>`:''}${m.length?`<div class="card"><h2>سنبدأ بها في الزاد</h2><div class="tags">${m.map(n=>`<span class="tag">${esc(n)}</span>`).join('')}</div></div>`:''}`,`<button class="btn" id="hm">إلى مهامِّ اليوم</button>`);
+}
 function startZad(only){
   const t=today();let gs,neu,due;
   if(only){const a=ZF.filter(f=>only.includes(f.n)),u=a.filter(f=>!S.zad[f.id]);gs=[(u[0]||a[0]).g];neu=u.filter(f=>f.g===gs[0]).slice(0,NZAD);due=shuffle(a.filter(f=>S.zad[f.id])).sort((x,y)=>S.zad[x.id].box-S.zad[y.id].box).slice(0,14-neu.length)}
@@ -335,14 +288,13 @@ function startZad(only){
   if(list.length<10&&!only)list=list.concat(shuffle(ZF.filter(f=>S.zad[f.id]&&!list.includes(f))).sort((a,b)=>S.zad[a.id].box-S.zad[b.id].box).slice(0,10-list.length));
   ses={zad:true,queue:shuffle(list).map(f=>({f,retry:false})),i:0,total:list.length,right:0,done:0,missed:[],ms:[]};
   if(!neu.length)return showZad();
-  app.innerHTML=`<h1>زادُ اليوم</h1><p class="sub">اقرئي بصوتكِ مرَّتين، وغطِّي العمودَ الأخضر وحاولي. ثم ابدئي.</p>${gs.map(g=>`<div class="card"><h2 style="margin-top:0">${esc(ZAD[g].اسم)}</h2><table class="learn">${neu.filter(f=>f.g===g).map(f=>`<tr><td>${ar(esc(f.q))}</td><td>${ar(esc(f.a))}</td></tr>`).join('')}</table></div>`).join('')}<button class="big" id="nx">حفظتُها، ابدئي</button><div style="height:12px"></div><button class="big alt" id="hm">رجوع</button>`;
-  window.scrollTo(0,0);document.getElementById('nx').onclick=showZad;document.getElementById('hm').onclick=home;
+  app.innerHTML=`<header class="top"><div><button class="x" id="hm" aria-label="رجوع">${ic('x')}</button><h1 style="flex:1">زادُ اليوم</h1></div></header><main class="stage ${gs.length>1?'zz':''}"><p>اقرئي بصوتكِ مرَّتين، وغطِّي العمودَ الأخضر وحاولي. ثم ابدئي.</p>${gs.filter(g=>neu.some(f=>f.g===g)).map(g=>`<div class="card"><h2>${esc(ZAD[g].اسم)}</h2><table class="learn">${neu.filter(f=>f.g===g).map(f=>`<tr><td>${ar(esc(f.q))}</td><td>${ar(esc(f.a))}</td></tr>`).join('')}</table></div>`).join('')}</main>`+act('<button class="btn next" id="nx">حفظتُها، ابدئي</button>');
+  window.scrollTo(0,0);$('nx').onclick=showZad;$('hm').onclick=home;
 }
 function showZad(){
   const it=ses.queue[ses.i],f=it.f,o=zopts(f);it.t0=Date.now();
-  app.innerHTML=`<div class="top"><button class="x" id="quit" aria-label="إنهاء الزاد">✕</button><div class="bar"><i style="width:${Math.round(100*ses.done/ses.total)}%"></i></div><span style="font-size:.9rem;color:var(--soft)">${ar(Math.min(ses.done+1,ses.total))} / ${ar(ses.total)}</span></div>
-  <div class="card"><span class="tag" style="background:var(--acc)">${esc(ZAD[f.g].اسم)}</span>${it.retry?'<span class="again">مرَّةً أخرى</span>':''}<div class="zad">${ar(esc(f.q))}</div><div class="opts">${o.map(x=>`<button class="opt" data-ok="${x===f.a?1:0}">${ar(esc(x))}</button>`).join('')}</div><div id="fb"></div></div>`;
-  window.scrollTo(0,0);document.getElementById('quit').onclick=()=>dialog('أتريدين إنهاء الزاد؟ ما أجبتِ عنه محفوظ.','نعم',home);
+  app.innerHTML=top_(ses.done,ses.total)+`<main class="stage two"><section class="mat"><div class="lab"><span class="tag">${ti('bag')}${esc(ZAD[f.g].اسم)}</span>${it.retry?'<span class="again">مرَّةً أخرى</span>':''}</div><div class="zad">${ar(esc(f.q))}</div></section><section class="panel"><div class="opts">${optBtns(o,x=>({t:x,ok:x===f.a}))}</div></section></main>`;
+  window.scrollTo(0,0);$('quit').onclick=()=>dialog('أتريدين إنهاء الزاد؟ ما أجبتِ عنه محفوظ.','نعم',home);
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     const ok=b.dataset.ok==='1',ms=Date.now()-it.t0;
     app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ok')});if(!ok)b.classList.add('no');
@@ -351,32 +303,44 @@ function showZad(){
     if(!ok)ses.queue.splice(Math.min(ses.i+4,ses.queue.length),0,{f,retry:true});
     const s=ses,go=()=>{if(ses!==s)return;ses.i++;ses.i<ses.queue.length?showZad():finishZad()};
     if(ok)return setTimeout(go,650);
-    document.getElementById('fb').innerHTML=`<div class="fb no"><b>الجواب: ${ar(esc(f.a))}</b>قوليها مرَّةً بصوتكِ، ثم أكملي.</div><button class="big next" id="nx">التالي</button>`;document.getElementById('nx').onclick=go;
+    app.insertAdjacentHTML('beforeend',act('<button class="btn next" id="nx">التالي</button>'));$('act').classList.add('no');$('vd').innerHTML=`${ic('x')}<span>الجواب: ${ar(esc(f.a))}. قوليها بصوتكِ.</span>`;$('nx').onclick=go;
   });
 }
 function finishZad(){
-  const k=dkey(today());S.zday[k]=(S.zday[k]||0)+1;S.days[k]=S.days[k]||0;const ac=ses.right/ses.total;pts(ac>=.9?5:ac>=.8?4:ac>=.6?2:0);save();const m=ses.ms.slice().sort((a,b)=>a-b),med=m.length?Math.max(1,Math.round(m[m.length>>1]/1000)):0;
-  app.innerHTML=arH(`<div class="star">✨</div><h1>أتممتِ الزاد</h1><p class="sub">عرفتِ ${ses.right} من ${ses.total} من أوَّل مرَّة${med?`، والجوابُ في نحو ${med===1?'ثانية':med===2?'ثانيتين':med<=10?med+' ثوانٍ':med+' ثانية'}`:''}.${ses.pts?` وكسبتِ ${np(ses.pts).replace('نقطتان','نقطتين')}.`:''}</p>${ses.missed.length?`<div class="card"><h2 style="margin-top:0">تعود إليكِ غدًا</h2><table class="learn">${ses.missed.map(f=>`<tr><td>${esc(f.q)}</td><td>${esc(f.a)}</td></tr>`).join('')}</table></div>`:''}<button class="big" id="go">إلى درس اليوم</button><div style="height:12px"></div><button class="big alt" id="hm">الرئيسة</button>`);
-  window.scrollTo(0,0);document.getElementById('go').onclick=start;document.getElementById('hm').onclick=home;
+  const k=dkey(today());S.zday[k]=(S.zday[k]||0)+1;S.days[k]=S.days[k]||0;const ac=ses.right/ses.total;pts(ac>=.9?5:ac>=.8?4:ac>=.6?2:0);save();const m=ses.ms.slice().sort((a,b)=>a-b),med=m.length?Math.max(1,Math.round(m[m.length>>1]/1000)):0,P1=S.pts[k]||0;
+  endPage(res('أتممتِ الزاد',ses.right,ses.total,`من أوَّل مرَّة${med?`، والجوابُ في نحو ${med===1?'ثانية':med===2?'ثانيتين':med<=10?med+' ثوانٍ':med+' ثانية'}`:''}.${ses.pts?` وكسبتِ ${np(ses.pts).replace('نقطتان','نقطتين')}.`:''}`)+`<div class="card">${goal(P1-(ses.pts||0),P1)}</div>${ses.missed.length?`<div class="card"><h2>تعود إليكِ غدًا</h2><table class="learn">${ses.missed.map(f=>`<tr><td>${ar(esc(f.q))}</td><td>${ar(esc(f.a))}</td></tr>`).join('')}</table></div>`:''}`,`${S.jalsa[k]?'':'<button class="btn" id="go">إلى درس اليوم</button>'}<button class="btn ${S.jalsa[k]?'':'alt'}" id="hm">إلى مهامِّ اليوم</button>`);
+  if($('go'))$('go').onclick=()=>{PL=null;start()};
 }
 
+/* ───── تقدُّمي ───── */
+const strip=(c,n)=>`<div class="strip">${[3,2,1].map(i=>`<i class="l${i}" style="width:${100*c[i]/n}%"></i>`).join('')}</div>`;
 function progress(){
-  const skills=[...new Set(CORE.concat(Q.filter(q=>S.cards[q.id])).map(q=>q.مهارة))],t=today();
-  const rows=skills.map(s=>{const qs=Q.filter(q=>q.مهارة===s),seen=qs.filter(q=>S.cards[q.id]);
-    let r=0,w=0;seen.forEach(q=>{r+=S.cards[q.id].right;w+=S.cards[q.id].wrong});
-    return `<div class="skill"><div class="nm"><b><span class="tag ${qs[0].قسم}" style="font-size:.7rem;padding:0 8px;margin-inline-end:6px">${{كمي:'كمِّيّ',لفظي:'لفظيّ',مكاني:'مكانيّ',علمي:'علميّ',مرونة:'مرونة'}[qs[0].قسم]}</span>${esc(s)}</b><span><b style="color:var(${['--soft','--ist','--acc','--ok'][E.state(s)]})">${['لم نبدأ','نتعلَّمها','أُتقن أيسرُها','متقَنة'][E.state(s)]}</b>${r+w?`، والإصابة ${ar(Math.round(100*r/(r+w)))}٪`:''}</span></div><div class="bar"><i style="width:${[0,20,60,100][E.state(s)]}%;background:var(--ok)"></i></div></div>`}).join('');
-  const acc=skills.map(s=>({s,...tally(s)})).filter(x=>x.r+x.w>=3).sort((a,b)=>b.weak-a.weak),low=acc.filter(x=>x.r/(x.r+x.w)<.8).slice(0,3);
-  const slow=skills.map(s=>{const m=Q.filter(q=>q.مهارة===s&&S.cards[q.id]&&S.cards[q.id].ms).map(q=>S.cards[q.id].ms/1000).sort((a,b)=>a-b);return{s,n:m.length,m:m[m.length>>1]||0}}).filter(x=>x.n>=3&&x.m>97).sort((a,b)=>b.m-a.m).slice(0,3);
-  const stuck=E.SK.filter(s=>E.peek(s).fail>1||(E.peek(s).need&&E.peek(s).lvl===0)).slice(0,3).map(s=>{const q=Q.find(q=>q.مهارة===s),b=E.layers(q).flat().filter(n=>{const v=E.strength(n);return v!==null&&v<.5}).slice(0,2).map(n=>n.n);return`<b>${esc(s)}</b>${b.length?` (وتحتها: ${b.map(esc).join('، ')})`:''}`});
-  const guide=arH((S.quiz.length?`<div class="card"><h2 style="margin-top:0">تحدِّي الوقت</h2>${S.quiz.map(x=>{const d=new Date(x.t);return`<div class="miss">${d.getDate()}/${d.getMonth()+1}: <b>${x.right} من ${x.n}</b>، في ${mins(x.sec/60)}</div>`}).join('')}</div>`:'')+(S.tests.length?`<div class="card"><h2 style="margin-top:0">الاختبارات</h2>${S.tests.map((x,i)=>{const d=new Date(x.t);return `<div class="miss">${i?'اختبارٌ تجريبيّ':'اختبارُ البداية'}، ${d.getDate()}/${d.getMonth()+1}: <b>${x.right} من ${x.n}</b>، في ${mins(x.sec/60)}</div>`}).join('')}</div>`:'')+`<div class="card"><h2 style="margin-top:0">لمن يتابعها</h2><p style="margin:0">${low.length?'أحوجُ المهارات إلى جلوسٍ معها الآن: '+low.map(x=>`<b>${esc(x.s)}</b> (أصابت ${x.r} من ${x.r+x.w})`).join('، ')+'. اسألها أن تشرح لك كيف فكَّرت في سؤالٍ منها.':acc.length?'لا مهارةَ دون ٨٠٪ فيما تكرَّر من الأسئلة.':'لا يكفي ما أُجيب عنه للحكم بعد.'}</p>${stuck.length?`<p style="margin:.6em 0 0">تعثَّرت أكثرَ من مرَّة في: ${stuck.join('، ')}.</p>`:''}${slow.length?`<p style="margin:.6em 0 0">تصيب فيها ولكنَّها تُبطئ: ${slow.map(x=>`<b>${esc(x.s)}</b> (نحو ${spq(x.m)})`).join('، ')}. ونصيبُ السؤال في الاختبار نحو دقيقةٍ ونصف.</p>`:''}</div><div class="card"><h2 style="margin-top:0">الزاد</h2>${ZAD.map((g,i)=>{const f=ZF.filter(x=>x.g===i),a=f.filter(x=>S.zad[x.id]).length,b=f.filter(x=>S.zad[x.id]&&S.zad[x.id].box>=3).length;return `<div class="skill"><div class="nm"><b>${esc(g.اسم)}</b><span>مرَّ ${a} من ${f.length}، ورسخ ${b}</span></div><div class="bar"><i style="width:${Math.round(100*b/f.length)}%;background:var(--ok)"></i></div></div>`}).join('')}</div>`);
-  const days=[];for(let i=6;i>=0;i--){const d=t-i*DAY;days.push(`<div class="stat"><b style="font-size:1.1rem;color:${S.days[dkey(d)]?'var(--acc)':'#cbbf9f'}">${ar(S.days[dkey(d)]||0)}</b><span>${['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][new Date(d).getDay()]}</span></div>`)}
-  app.innerHTML=`<h1>تقدُّمي</h1><p class="sub">ثلاثُ إصاباتٍ متتابعة في الأيسر تفتح الأصعب، وثلاثٌ في الأصعب تُتمُّ المهارة</p>
-  <div class="card"><h2 style="margin-top:0">إجاباتُ الأسبوع</h2><div class="stats" style="gap:4px">${days.join('')}</div></div>
-  <div class="card"><h2 style="margin-top:0">المهارات</h2>${rows}</div>
-  ${guide}<button class="big" id="hm">رجوع</button><p class="note"><button class="link" id="rst" style="color:var(--no);text-decoration:underline;font-size:.85rem">مسحُ التقدُّم والبدءُ من جديد</button></p>`;
-  window.scrollTo(0,0);document.getElementById('hm').onclick=home;
-  document.getElementById('rst').onclick=()=>dialog('سيُمسح كلُّ التقدُّم المحفوظ على هذا الجهاز. أتريدين ذلك؟','نعم، امسحيه',()=>{localStorage.removeItem(KEY);S=load();E.migrate();home()});
+  const row=s=>{const st=E.state(s),{r,w}=tally(s);return`<div class="skill"><span>${esc(s)}<small>${NAMES[st]}${r+w?`، أصبتِ في ${ar(r)} من ${ar(r+w)}`:''}</small></span><span class="pips" role="img" aria-label="${ar(st)} من ٣">${[0,1,2].map(i=>`<i class="${i<st?'on':''}"></i>`).join('')}</span></div>`};
+  const cnt=l=>{const c=[0,0,0,0];l.forEach(s=>c[E.state(s)]++);return c},D=Object.keys(QN).map(k=>[k,E.SK.filter(s=>QOF(s)===k)]).filter(x=>x[1].length);
+  const zc=g=>{const f=ZF.filter(x=>x.g===g),a=f.filter(x=>S.zad[x.id]).length,b=f.filter(x=>S.zad[x.id]&&S.zad[x.id].box>=3).length;return{n:f.length,a,b}},Z=ZAD.map((g,i)=>[g.اسم,zc(i)]).filter(x=>x[1].a);
+  page(2,`<div class="head"><h1>تقدُّمي</h1><div class="leg">${NAMES.map((x,i)=>`<span><i class="${i?'l'+i:''}"></i>${x}</span>`).reverse().join('')}</div></div><p class="soft" style="margin-bottom:16px">ثلاثُ إصاباتٍ متتابعة في الأيسر تفتح الأصعب، وثلاثٌ في الأصعب تُتمُّ المهارة.</p>
+  <div class="cols">${D.map(([k,l])=>{const c=cnt(l);return`<section class="card"><div class="kv"><span class="tag">${ti(k)}${QN[k]}</span><span class="soft sm">أُتقن ${ar(c[3])} من ${ar(l.length)}</span></div>${strip(c,l.length)}<div style="margin-top:12px">${l.map(row).join('')}</div></section>`}).join('')}
+  <section class="card"><div class="kv"><h2 style="margin:0">الزاد</h2><span class="soft sm">رسخ ${ar(ZF.filter(f=>(S.zad[f.id]||{}).box>=3).length)} من ${ar(ZF.length)}</span></div>${Z.length?Z.map(([n,c])=>`<div class="dom"><div class="kv"><span>${esc(n)}</span><span class="soft">${ar(c.b)} من ${ar(c.n)}</span></div><div class="strip"><i class="l3" style="width:${100*c.b/c.n}%"></i><i class="l1" style="width:${100*(c.a-c.b)/c.n}%"></i></div></div>`).join(''):'<p class="soft">لم تبدئي الزادَ بعد.</p>'}</section></div>`);
 }
+/* ───── للمتابِع: ما يحتاج إليه من يجلس معها ───── */
+function wali(){
+  const sk=[...new Set(CORE.concat(Q.filter(q=>S.cards[q.id])).map(q=>q.مهارة))],t=today();
+  const acc=sk.map(s=>({s,...tally(s)})).filter(x=>x.r+x.w>=3).sort((a,b)=>b.weak-a.weak),low=acc.filter(x=>x.r/(x.r+x.w)<.8).slice(0,5);
+  const slow=sk.map(s=>{const m=Q.filter(q=>q.مهارة===s&&S.cards[q.id]&&S.cards[q.id].ms).map(q=>S.cards[q.id].ms/1000).sort((a,b)=>a-b);return{s,n:m.length,m:m[m.length>>1]||0}}).filter(x=>x.n>=3&&x.m>97).sort((a,b)=>b.m-a.m).slice(0,4);
+  const stuck=E.SK.filter(s=>E.peek(s).fail>1||(E.peek(s).need&&E.peek(s).lvl===0)).slice(0,4).map(s=>{const q=Q.find(q=>q.مهارة===s),b=E.layers(q).flat().filter(n=>{const v=E.strength(n);return v!==null&&v<.5}).slice(0,2).map(n=>n.n);return[s,b]});
+  const dt=x=>{const d=new Date(x);return d.getDate()+'/'+(d.getMonth()+1)},tb=(h,r)=>`<section class="card"><h2>${h}</h2>${r}</section>`,ln=(a,b)=>`<div class="skill" style="grid-template-columns:minmax(0,1fr) auto"><span>${a}</span><b>${b}</b></div>`;
+  const w=[];for(let i=6;i>=0;i--){const d=t-i*DAY;w.push(ln(['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][new Date(d).getDay()],`${S.days[dkey(d)]||0}`))}
+  const X=[...S.tests.map((x,i)=>[i?'اختبارٌ تجريبيّ':'اختبارُ البداية',x]),...S.quiz.map(x=>['تحدِّي الوقت',x])].sort((a,b)=>a[1].t-b[1].t);
+  page(3,arH(`<h1>للمتابِع</h1><p class="soft" style="margin-bottom:16px">ما تجلس معها فيه. واسألها أن تشرح لك كيف فكَّرت قبل أن تصحِّح لها.</p><div class="cols">
+  ${tb('أحوجُ المهارات إلى جلوسٍ معها',low.length?low.map(x=>ln(esc(x.s),`أصابت ${x.r} من ${x.r+x.w}`)).join(''):`<p class="soft">${acc.length?'لا مهارةَ دون ٨٠٪ فيما تكرَّر من الأسئلة.':'لا يكفي ما أُجيب عنه للحكم بعد.'}</p>`)}
+  ${tb('تعثَّرت فيها أكثرَ من مرَّة',stuck.length?stuck.map(([s,b])=>`<div class="skill" style="display:block">${esc(s)}${b.length?`<small>وتحتها: ${b.map(esc).join('، ')}</small>`:''}</div>`).join(''):'<p class="soft">لا شيء إلى الآن.</p>')}
+  ${tb('تصيب فيها وتُبطئ',(slow.length?slow.map(x=>ln(esc(x.s),`نحو ${spq(x.m)}`)).join(''):'<p class="soft">لا شيء إلى الآن.</p>')+'<p class="soft sm" style="margin-top:8px">نصيبُ السؤال في الاختبار نحو دقيقةٍ ونصف.</p>')}
+  ${tb('الاختبارات',X.length?X.map(([n,x])=>ln(`${n}، ${dt(x.t)}<small>في ${mins(x.sec/60)}</small>`,`${x.right} من ${x.n}`)).join(''):'<p class="soft">لم تُجرِ اختبارًا بعد.</p>')}
+  ${tb('أسئلةٌ أجابت عنها في الأسبوع',w.join(''))}
+  ${tb('البدءُ من جديد','<p class="soft">يمسح كلَّ ما حُفظ على هذا الجهاز.</p><button class="txt" id="rst" style="color:var(--no);padding-inline:0">مسحُ التقدُّم</button>')}</div>`));
+  $('rst').onclick=()=>dialog('سيُمسح كلُّ التقدُّم المحفوظ على هذا الجهاز. أتريد ذلك؟','نعم، امسحه',()=>{localStorage.removeItem(KEY);S=load();E.migrate();home()});
+}
+
 home();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

@@ -83,8 +83,9 @@ R.MASAR=function(o){
 
   // الزاد: نصفا مجموعتين متباعدتين في كلِّ مرَّة، لا مجموعةٌ كاملةٌ متشابهة. يُقدَّم ما طلبه العلاج ثم الأولويَّة، ويُترك ما فُتح في المرَّة السابقة إن وُجد غيره
   function zadNew(){
-    const un=g=>ZF.filter(f=>f.g===g&&!S().zad[f.id]),nd=S().zneed||[],nm=g=>ZF.find(f=>f.g===g).n,last=[].concat(S().zlast??[]);
-    const G=[...new Set(ZF.map(f=>f.g))].filter(g=>un(g).length).sort((a,b)=>(last.includes(a)?1:0)-(last.includes(b)?1:0)||(nd.includes(nm(b))?1:0)-(nd.includes(nm(a))?1:0)||a-b);
+    // ما جهلته في «جولة المعلومات» يتقدَّم، وما عرفته كلَّه يتأخَّر
+    const sb=g=>({0:0,2:2}[(S().sabr||{})[nm(g)]]??1),un=g=>ZF.filter(f=>f.g===g&&!S().zad[f.id]),nd=S().zneed||[],nm=g=>ZF.find(f=>f.g===g).n,last=[].concat(S().zlast??[]);
+    const G=[...new Set(ZF.map(f=>f.g))].filter(g=>un(g).length).sort((a,b)=>(last.includes(a)?1:0)-(last.includes(b)?1:0)||(nd.includes(nm(b))?1:0)-(nd.includes(nm(a))?1:0)||sb(a)-sb(b)||a-b);
     const kin=g=>nm(g).split(' ')[0],g1=G[0],g2=G.find(g=>g!==g1&&kin(g)!==kin(g1)&&!/حيوان|أصوات/i.test(nm(g)+nm(g1)))??G[1],gs=[g1,g2].filter(g=>g!==undefined);
     return{gs,l:gs.flatMap(g=>{const all=ZF.filter(f=>f.g===g),r=un(g),half=r.filter(f=>all.indexOf(f)%2===0);return r.length<=6?r:half.length?half:r})}}
 
