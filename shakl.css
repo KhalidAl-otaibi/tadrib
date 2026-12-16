@@ -116,6 +116,8 @@ mark{background:#ffe7a3;color:var(--ink);border-radius:7px;padding:0 6px}
 .ansfig{display:inline-block;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px;margin:4px 0}.ansfig .fig{height:74px;width:auto}
 .learn{width:100%;border-collapse:collapse}.learn td{padding:13px 6px;border-top:1.5px solid var(--line);font-size:1.15rem}.learn tr:first-child td{border-top:none}.learn td+td{color:var(--ok);font-weight:800}
 .zad{font-size:1.9rem;font-weight:800;text-align:center;line-height:1.7;padding:34px 8px;color:var(--ink)}
+.teach{text-align:center}.teach .lab{justify-content:center}.teach .zad{padding:22px 8px 6px;font-size:1.7rem}.ta{font-size:2.7rem;font-weight:800;line-height:1.6;color:var(--ok)}
+.eg{display:flex;align-items:center;gap:16px;text-align:start;background:var(--tint);border-radius:20px;padding:14px 20px;margin-top:20px}.eg p{margin:0;font-size:1.25rem;line-height:1.9;color:var(--ink)}.eg .najma{flex:none}
 .miss{border-top:1.5px solid var(--line);padding:14px 0;line-height:1.9}.miss:first-of-type{border-top:none}.miss .r{color:var(--ok);font-weight:700}.miss .figbox{margin:8px 0;padding:12px}.miss .figbox .fig{height:120px}
 .res{position:relative;overflow:hidden;text-align:center;border-radius:30px;padding:30px 24px 28px;background:linear-gradient(105deg,#251b70,#4330ab 50%,#7152e6);color:#fff}
 .res:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;left:-120px;top:-130px;border:52px solid #4d9aa055}

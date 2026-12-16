@@ -55,7 +55,7 @@ R.MASAR=function(o){
   function remedy(q,used){
     for(const L of layers(q)){const w=L.map(n=>({n,v:strength(n)})).filter(x=>x.v!==null&&x.v<.7).sort((a,b)=>a.v-b.v)[0];if(!w)continue;
       const z=facts(w.n);
-      if(z.length){const l=shuffle(z).sort((a,b)=>zbox(a)-zbox(b)).slice(0,4);return{n:w.n,z:l}}
+      if(z.length){const l=shuffle(z).sort((a,b)=>zbox(a)-zbox(b)).slice(0,3);return{n:w.n,z:l}}
       const s=nodeSkills(w.n)[0],a=pick(s,1,used),r1=real(a,used);return{n:w.n,q:[r1,real(pick(s,1,used,a),used)]}}
     return{ex:real(pick(q.مهارة,1,used,q),used)}}
   const ready=s=>{const q=Q.find(q=>q.مهارة===s),l=layers(q).flat().map(strength).filter(v=>v!==null);return l.length?l.reduce((a,b)=>a+b,0)/l.length:.5};
@@ -87,7 +87,7 @@ R.MASAR=function(o){
     const sb=g=>({0:0,2:2}[(S().sabr||{})[nm(g)]]??1),un=g=>ZF.filter(f=>f.g===g&&!S().zad[f.id]),nd=S().zneed||[],nm=g=>ZF.find(f=>f.g===g).n,last=[].concat(S().zlast??[]);
     const G=[...new Set(ZF.map(f=>f.g))].filter(g=>un(g).length).sort((a,b)=>(last.includes(a)?1:0)-(last.includes(b)?1:0)||(nd.includes(nm(b))?1:0)-(nd.includes(nm(a))?1:0)||sb(a)-sb(b)||a-b);
     const kin=g=>nm(g).split(' ')[0],g1=G[0],g2=G.find(g=>g!==g1&&kin(g)!==kin(g1)&&!/حيوان|أصوات/i.test(nm(g)+nm(g1)))??G[1],gs=[g1,g2].filter(g=>g!==undefined);
-    return{gs,l:gs.flatMap(g=>{const all=ZF.filter(f=>f.g===g),r=un(g),half=r.filter(f=>all.indexOf(f)%2===0);return r.length<=6?r:half.length?half:r})}}
+    return{gs,l:gs.flatMap(g=>{const all=ZF.filter(f=>f.g===g),r=un(g),half=r.filter(f=>all.indexOf(f)%2===0);return(half.length?half:r).slice(0,3)})}}   // ثلاثٌ من كلِّ مجموعة: تُعلَّم واحدةً واحدة
 
   // أسرعُ من أن يُقرأ السؤال
   const rushed=(q,ms)=>q.مهارة!=='جدول الضرب'&&ms<Math.min(6000,1800+70*String(q.نص||'').split(/\s+/).length);

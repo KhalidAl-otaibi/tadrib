@@ -11,18 +11,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="تدريب موهبة">
 <title>تدريب مقياس موهبة</title>
-<link rel="stylesheet" href="shakl.css?v=8">
+<link rel="stylesheet" href="shakl.css?v=9">
 </head>
 <body>
 <div id="app"></div>
-<script src="questions.js?v=8"></script>
-<script src="moled.js?v=8"></script>
-<script src="kayf.js?v=8"></script>
-<script src="kharita.js?v=8"></script>
-<script src="masar.js?v=8"></script>
+<script src="questions.js?v=9"></script>
+<script src="moled.js?v=9"></script>
+<script src="kayf.js?v=9"></script>
+<script src="kharita.js?v=9"></script>
+<script src="masar.js?v=9"></script>
 <script>
 "use strict";
-const KEY='tadrib_mawhiba_v1', DAY=86400000, IVL=[0,1,2,4,7,14], LEN=15, NTEST=28, NZAD=7, GOAL=30, NQ=10, QSEC=90;
+const KEY='tadrib_mawhiba_v1', DAY=86400000, IVL=[0,1,2,4,7,14], LEN=15, NTEST=28, NZAD=6, GOAL=30, NQ=10, QSEC=90;
 const EXTRA=['المقارنة','الخطأ السياقي'];   // صيغٌ لم نجدها في نماذج المستوى الأوَّل: للاختيار الحرِّ وحده
 const Q=window.ASILA.concat(window.MOLED.ALL), CORE=Q.filter(q=>!EXTRA.includes(q.مهارة)), QITA=window.QITA, byId=Object.fromEntries(Q.map(q=>[q.id,q]));
 const app=document.getElementById('app');
@@ -36,7 +36,7 @@ let S=load(), ses=null;
 function load(){const base={cards:{},days:{},tests:[],jalsa:{},kayf:{},zad:{},zday:{},pts:{},quiz:[],zneed:[],sabr:{},qism:'الكل',mustawa:0};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cards)return Object.assign(base,s)}catch(e){}return base}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function pool(){return Q.filter(q=>(S.qism==='الكل'?!EXTRA.includes(q.مهارة):S.qism==='زيادة'?EXTRA.includes(q.مهارة):q.قسم===S.qism&&!EXTRA.includes(q.مهارة))&&(!S.mustawa||q.مستوى===S.mustawa))}
-const ZAD=window.ZAD, ZF=ZAD.flatMap((g,i)=>g.بنود.map(b=>({id:g.اسم+'/'+b[0],n:g.اسم,g:i,q:g.سؤال.replace('{}',b[0]),a:b[1],w:b[2]})));
+const ZAD=window.ZAD, ZF=ZAD.flatMap((g,i)=>g.بنود.map(b=>({id:g.اسم+'/'+b[0],n:g.اسم,g:i,q:g.سؤال.replace('{}',b[0]),a:b[1],w:b[2],e:b[3]})));
 const E=window.MASAR({Q,ZF,KHA:window.KHA,EXTRA,today,S:()=>S});
 if(!S.sk){if(Object.keys(S.cards).length)try{localStorage.setItem(KEY+'_قبل_المسار',JSON.stringify(S))}catch(e){}E.migrate();save()}
 const pts=n=>{const k=dkey(today());S.pts[k]=(S.pts[k]||0)+n;if(ses)ses.pts=(ses.pts||0)+n};
@@ -80,9 +80,9 @@ function home(){
   if(tdue)T.push({id:'tst',ic:'flag',h:last?'اختبارٌ تجريبيّ':'اختبارُ البداية',m:[`${NTEST} سؤالًا`,'بلا شرحٍ حتى تنتهي',`${GOAL/2} نقطة`],b:'ابدئي الاختبار',d:`<p>${last?'من المهارات كلِّها، لنرى ما تحسَّن.':'به يعرف التطبيقُ من أين يبدأ معكِ. ولا بأس إن صعُب بعضُه.'}</p>`});
   const sb=sabrG(),sn=Math.ceil(sb.length/NSB);
   if(sn||S.sday===t)T.push({id:'sb',ic:'bulb',h:'جولةُ المعلومات',m:['نحو ٤ دقائق',sn>1?(sn===2?'بقيت جولتان':`بقيت ${sn} جولات`):'الجولةُ الأخيرة','٥ نقاطٍ لإتمامها'],b:'ابدئي الجولة',ok:S.sday===t,d:'<p>نسأل عن معلوماتٍ من كتب المدرسة وغيرها، لنعرف ما تحفظينه وما بقي. وإن لم تعرفي الجواب فاضغطي «لا أعرفها».</p>'});
-  T.push({id:'zd',ic:'bag',h:'زادُ اليوم',m:['نحو ٤ دقائق','٥ نقاط على الأكثر'],b:'ابدئي الزاد',ok:zd>0,d:'<p>معلوماتٌ قصيرةٌ تحفظينها ثم تستخرجينها بسرعة: معانٍ وأضدادٌ وضربٌ وعلوم.</p>'});
+  T.push({id:'zd',ic:'bag',h:'زادُ اليوم',m:['نحو ٥ دقائق','٥ نقاط على الأكثر'],b:'ابدئي الزاد',ok:zd>0,d:'<p>معلوماتٌ قليلةٌ تتعلَّمينها واحدةً واحدة، ثم أسئلةٌ سريعةٌ عنها.</p>'});
   T.push({id:'go',ic:'day',h:'درسُ اليوم',m:['نحو ٢٠ دقيقة',!last?'':les.length===1?'درسٌ واحد':les.length===2?'درسان':les.length?`${les.length} دروس`:'',last&&rev?`${rev===1?'سؤالُ':rev===2?'سؤالا':rev<=10?rev+' أسئلةِ':rev+' سؤالَ'} مراجعة`:''],b:'ابدئي الدرس',ok:done>0,d:(tdue&&!last)?'<p>يختار التطبيقُ دروسكِ بعد اختبار البداية.</p>':lesson||'<p>لا درسَ جديدًا اليوم، بل مراجعةٌ لما أتقنتِه.</p>'});
-  T.push({id:'zd',ic:'bag',h:'الزادُ الثاني',m:['نحو ٤ دقائق','الأحسنُ بعد ساعات'],b:'ابدئي الزاد',ok:zd>1,lock:zd<1?'بعد الزاد الأوَّل':'',d:'<p>مراجعةٌ لما حفظتِه، ومعلوماتٌ جديدة.</p>'});
+  T.push({id:'zd',ic:'bag',h:'الزادُ الثاني',m:['نحو ٥ دقائق','الأحسنُ بعد ساعات'],b:'ابدئي الزاد',ok:zd>1,lock:zd<1?'بعد الزاد الأوَّل':'',d:'<p>مراجعةٌ لما حفظتِه، ومعلوماتٌ جديدة.</p>'});
   T.push({id:'qz',ic:'clock',h:'تحدِّي الوقت',m:[`${NQ} أسئلةٍ ممَّا أتقنتِه`,'ربعُ ساعة'],b:'ابدئي التحدِّي',ok:qday,lock:qok||qday?'':qs<4?`يُفتح إذا أتقنتِ أيسرَ أربعِ مهارات، ومعكِ ${qs}`:'يعود غدًا',d:'<p>وقتُ السؤال فيه كوقته في الاختبار.</p>'});
   const now=T.findIndex(x=>!x.ok&&!x.lock),X=T[now];
   const row=(x,i)=>{const c=x.ok?'done':x.lock?'lock':i===now?'now':'';return`<li class="task row ${c}"><span class="num">${ic(x.ok?'check':x.lock?'lock':x.ic)}</span><div><h3>${x.h}</h3><small>${x.ok?'تمَّ اليوم':x.lock?ar(x.lock):i===now?'الآن':ar(x.m[0])}</small></div>${c?'':`<button class="btn alt" id="${x.id}" aria-label="${x.b}">ابدئي</button>`}</li>`};
@@ -180,8 +180,8 @@ const trim=()=>{for(let i=ses.queue.length-1;i>ses.i&&ses.queue.filter(x=>!x.htm
 function remedy(q,back){
   ses.rem[q.مهارة]=1;ses.remN++;const r=E.remedy(q,ses.used),out=[];
   if(r.n){const z=r.z;if(z){S.zneed=[...new Set([...r.n.zn,...S.zneed])].slice(0,4)}
-    out.push({btn:'هيَّا',html:()=>`<div class="card"><div class="intro">${najma('think',60)}<h2>لنرجع خطوةً واحدة</h2></div><p>«${esc(q.مهارة)}» تقوم على: <b>${esc(r.n.n)}</b>. نراجعها سريعًا، ثم نعود وهي أسهل.</p>${z?`<table class="learn">${z.map(f=>`<tr><td>${ar(esc(f.q))}</td><td>${ar(esc(f.a))}</td></tr>`).join('')}</table>`:kayf(r.q[0].مهارة)}</div>`});
-    if(z)E.shuffle(z).forEach(f=>out.push({k:'rem',rem:1,z:f,s:f.n,q:{id:'z',مهارة:f.n,نص:f.q,خيارات:zlist(f),شرح:''}}));else r.q.forEach(x=>out.push({k:'rev',rem:1,s:x.مهارة,q:x}))}
+    out.push({btn:'هيَّا',html:()=>`<div class="card"><div class="intro">${najma('think',60)}<h2>لنرجع خطوةً واحدة</h2></div><p>«${esc(q.مهارة)}» تقوم على: <b>${esc(r.n.n)}</b>. نراجعها سريعًا، ثم نعود وهي أسهل.</p>${z?'':kayf(r.q[0].مهارة)}</div>`});
+    if(z)E.shuffle(z).forEach(f=>out.push({btn:'فهمتُ',html:()=>teach(f)},{k:'rem',rem:1,z:f,s:f.n,q:{id:'z',مهارة:f.n,نص:f.q,خيارات:zlist(f),شرح:f.e}}));else r.q.forEach(x=>out.push({k:'rev',rem:1,s:x.مهارة,q:x}))}
   else{const x=r.ex;out.push({btn:'فهمتُ، سأجرِّب',html:()=>`<div class="card"><h2>نحلُّ واحدًا معًا</h2>${x.قطعة?piece(x.قطعة):''}<div class="stem">${brief(x)}</div><p><b>الجواب:</b> ${ans(x)}</p><p>${ar(esc(x.شرح))}</p>${kayf(x.مهارة)}</div>`})}
   if(back)out.push({k:'rev',retry:true,s:q.مهارة,q:E.real(E.pick(q.مهارة,1,ses.used,q),ses.used)});return out}
 
@@ -286,23 +286,24 @@ function startZad(only){
     const z=E.zadNew();gs=z.gs;neu=z.l;if(neu.length){S.zlast=gs;S.zneed=S.zneed.filter(x=>ZF.some(f=>f.n===x&&!S.zad[f.id]&&!neu.includes(f)))}}
   let list=neu.concat(due);
   if(list.length<10&&!only)list=list.concat(shuffle(ZF.filter(f=>S.zad[f.id]&&!list.includes(f))).sort((a,b)=>S.zad[a.id].box-S.zad[b.id].box).slice(0,10-list.length));
-  ses={zad:true,queue:shuffle(list).map(f=>({f,retry:false})),i:0,total:list.length,right:0,done:0,missed:[],ms:[]};
-  if(!neu.length)return showZad();
-  app.innerHTML=`<header class="top"><div><button class="x" id="hm" aria-label="رجوع">${ic('x')}</button><h1 style="flex:1">زادُ اليوم</h1></div></header><main class="stage ${gs.length>1?'zz':''}"><p>اقرئي بصوتكِ مرَّتين، وغطِّي العمودَ الأخضر وحاولي. ثم ابدئي.</p>${gs.filter(g=>neu.some(f=>f.g===g)).map(g=>`<div class="card"><h2>${esc(ZAD[g].اسم)}</h2><table class="learn">${neu.filter(f=>f.g===g).map(f=>`<tr><td>${ar(esc(f.q))}</td><td>${ar(esc(f.a))}</td></tr>`).join('')}</table></div>`).join('')}</main>`+act('<button class="btn next" id="nx">حفظتُها، ابدئي</button>');
-  window.scrollTo(0,0);$('nx').onclick=showZad;$('hm').onclick=home;
+  // كلُّ معلومةٍ جديدة: بطاقةُ تعليم، ثم سؤالٌ بخيارين في الحال، ثم سؤالٌ بأربعةٍ بعد أخواتها. وتُفرَّق المراجعةُ بين الدفعتين
+  const old=shuffle(list.filter(f=>!neu.includes(f))),B=[...new Set(neu.map(f=>f.g))].map(g=>neu.filter(f=>f.g===g)).flatMap(l=>l.length>3?[l.slice(0,3),l.slice(3)]:[l]),Q=[],per=Math.ceil(old.length/Math.max(1,B.length));
+  B.forEach(l=>{l.forEach(f=>Q.push({f,teach:1},{f,warm:1}));Q.push(...shuffle(l.slice(0,-1)).concat(l.slice(-1)).map(f=>({f,neu:1})),...old.splice(0,per).map(f=>({f})))});Q.push(...old.map(f=>({f})));
+  ses={zad:true,queue:Q,i:0,total:list.length,step:0,steps:Q.length,right:0,missed:[],ms:[]};showZad();
 }
+const teach=f=>`<div class="mat teach"><div class="lab"><span class="tag">${ti('bag')}${esc(f.n)}</span></div><div class="zad">${ar(esc(f.q))}</div><div class="ta">${ar(esc(f.a))}</div><div class="eg">${najma('think',52)}<p>${ar(esc(f.e))}</p></div></div>`;
 function showZad(){
-  const it=ses.queue[ses.i],f=it.f,o=zopts(f);it.t0=Date.now();
-  app.innerHTML=top_(ses.done,ses.total)+`<main class="stage two"><section class="mat"><div class="lab"><span class="tag">${ti('bag')}${esc(ZAD[f.g].اسم)}</span>${it.retry?'<span class="again">مرَّةً أخرى</span>':''}</div><div class="zad">${ar(esc(f.q))}</div></section><section class="panel"><div class="opts">${optBtns(o,x=>({t:x,ok:x===f.a}))}</div></section></main>`;
-  window.scrollTo(0,0);$('quit').onclick=()=>dialog('أتريدين إنهاء الزاد؟ ما أجبتِ عنه محفوظ.','نعم',home);
+  const it=ses.queue[ses.i],f=it.f,s=ses,T=top_(ses.step,ses.steps),go=()=>{if(ses!==s)return;if(!it.retry)ses.step++;ses.i++;ses.i<ses.queue.length?showZad():finishZad()},quit=()=>{window.scrollTo(0,0);$('quit').onclick=()=>dialog('أتريدين إنهاء الزاد؟ ما أجبتِ عنه محفوظ.','نعم',home)};
+  if(it.teach){app.innerHTML=T+`<main class="stage">${teach(f)}</main>`+act('<button class="btn next" id="nx">فهمتُ</button>');$('vd').textContent='قوليها بصوتكِ';quit();$('nx').onclick=go;return}
+  const o=it.warm?shuffle(zlist(f).slice(0,2)):zopts(f);it.t0=Date.now();
+  app.innerHTML=T+`<main class="stage two"><section class="mat"><div class="lab"><span class="tag">${ti('bag')}${esc(f.n)}</span>${it.retry?'<span class="again">مرَّةً أخرى</span>':''}</div><div class="zad">${ar(esc(f.q))}</div><div id="eg"></div></section><section class="panel"><div class="opts">${optBtns(o,x=>({t:x,ok:x===f.a}))}</div></section></main>`;quit();
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     const ok=b.dataset.ok==='1',ms=Date.now()-it.t0;
     app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ok')});if(!ok)b.classList.add('no');
-    if(!it.retry){ses.done++;if(ok){ses.right++;ses.ms.push(ms)}else ses.missed.push(f);
-      zgrade(f,ok,ms);save()}
-    if(!ok)ses.queue.splice(Math.min(ses.i+4,ses.queue.length),0,{f,retry:true});
-    const s=ses,go=()=>{if(ses!==s)return;ses.i++;ses.i<ses.queue.length?showZad():finishZad()};
+    if(!it.retry&&!it.warm){if(ok){ses.right++;ses.ms.push(ms)}else ses.missed.push(f);zgrade(f,ok,ms);save()}
+    if(!ok)ses.queue.splice(Math.min(ses.i+(it.warm?2:4),ses.queue.length),0,{f,retry:true,warm:it.warm});
     if(ok)return setTimeout(go,650);
+    $('eg').innerHTML=`<div class="eg">${najma('think',52)}<p>${ar(esc(f.e))}</p></div>`;
     app.insertAdjacentHTML('beforeend',act('<button class="btn next" id="nx">التالي</button>'));$('act').classList.add('no');$('vd').innerHTML=`${ic('x')}<span>الجواب: ${ar(esc(f.a))}. قوليها بصوتكِ.</span>`;$('nx').onclick=go;
   });
 }
